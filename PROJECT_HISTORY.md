@@ -3229,3 +3229,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing completion flow separate: after finishing a level, Baz still starts on the completed marker and follows the existing automatic walk to the next unlocked level.
 - Created rollback branch `rollback/2026-12-28-before-map-return-position` at `a0cb0790725a8448a80b160773fd600bcde15115`.
 - Validation: JavaScript syntax parsing passed; deployment and in-game behavior checks pending.
+
+
+## 2026-12-28 — Add per-level Bunny character selection and abilities
+
+- Added a character-choice screen before starting each level, showing the first frame of the Baz Bunny and Honey Bunny sprite sheets.
+- The selected bunny's eight-frame sprite sheet is used for gameplay. The map continues to use the first frame of `bazz bunny.png`.
+- Honey Bunny has an innate double jump. Baz Bunny can trigger a Power Stomp by pressing DOWN while falling; the landing impact defeats nearby ordinary enemies and shows a brief impact effect.
+- Lisa's greeting and farewell in the opening meadow now use the selected bunny's name.
+- Kept level platforms and layouts unchanged. Added rollback branch `rollback/2026-12-28-before-bunny-character-gameplay` at `0abea1737189b90c0a97b107f2733aff740fd787`.
+- Validation: GitHub Pages deployment started for the gameplay commit. Device gameplay testing remains pending.
