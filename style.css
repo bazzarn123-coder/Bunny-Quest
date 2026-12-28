@@ -1173,8 +1173,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .bunny-choice strong{font-size:16px;letter-spacing:.04em;color:#183754;}
 .bunny-choice small{padding:4px 9px;border-radius:20px;background:#f4d36d;color:#523719;font-size:10px;font-weight:900;}
 .bunny-choice>span:last-child{max-width:260px;color:#294b66;font-size:11px;line-height:1.5;}
-.bunny-portrait{display:block;width:98px;height:158px;overflow:hidden;background-repeat:no-repeat;background-position:-17px center;background-size:auto 100%;}
-.bunny-portrait-baz{background-image:url('./bazz%20bunny.png?v=20261228-bunny-155px-crop1');}
+.bunny-portrait{display:block;width:102px;height:158px;overflow:hidden;background-repeat:no-repeat;background-position:-16px center;background-size:auto 100%;}
+.bunny-portrait-baz{background-image:url('./bazz%20bunny.png?v=20261228-bunny-gemini-frame1');}
 .bunny-portrait-honey{background-image:url('./honey%20bunny.png?v=20261228-bunny-aspect-crop2');}
 .character-select-note{margin:8px 0 0;color:#e5efff;font-size:11px;}
-@media(max-width:520px){.bunny-choice-grid{gap:9px;margin:12px 0 8px;}.bunny-choice{padding:10px 7px;gap:6px;}.bunny-choice strong{font-size:13px;}.bunny-choice>span:last-child{font-size:10px;}.bunny-portrait{width:72px;height:116px;background-position:-12.6px center;background-size:auto 100%;}}
+@media(max-width:520px){.bunny-choice-grid{gap:9px;margin:12px 0 8px;}.bunny-choice{padding:10px 7px;gap:6px;}.bunny-choice strong{font-size:13px;}.bunny-choice>span:last-child{font-size:10px;}.bunny-portrait{width:75px;height:116px;background-position:-11.8px center;background-size:auto 100%;}}
