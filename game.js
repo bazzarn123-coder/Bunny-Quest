@@ -150,7 +150,7 @@ function unlockGameAudio(){
 }
 window.addEventListener('pointerdown',unlockGameAudio,{passive:true});
 window.addEventListener('keydown',unlockGameAudio,{passive:true});
-const bazSprite=new Image();bazSprite.src='bazz%20bunny.png?v=20261228-bunny-gameplay1';
+const bazSprite=new Image();bazSprite.src='bunny%20bazz.png?v=20261228-even-frame-sheet1';
 const honeyBunnySprite=new Image();honeyBunnySprite.src='honey%20bunny.png?v=20261228-bunny-gameplay1';
 const oneUpSprite=new Image();oneUpSprite.src='1%20up.png?v=20261226-static-one-up1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
