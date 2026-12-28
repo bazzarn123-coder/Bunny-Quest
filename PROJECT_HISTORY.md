@@ -3239,3 +3239,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Lisa's greeting and farewell in the opening meadow now use the selected bunny's name.
 - Kept level platforms and layouts unchanged. Added rollback branch `rollback/2026-12-28-before-bunny-character-gameplay` at `0abea1737189b90c0a97b107f2733aff740fd787`.
 - Validation: GitHub Pages deployment started for the gameplay commit. Device gameplay testing remains pending.
+
+
+## 2026-12-28 — Test the uploaded Honey Bunny sprite sheet
+
+- Confirmed the repository asset `bunny honey.png` is an eight-frame horizontal sprite sheet (1120 px wide, with eight equal 140 px columns).
+- Switched Honey Bunny gameplay and the character-selection portrait to this uploaded asset, replacing the previous `honey bunny.png` references.
+- Kept Baz Bunny, Honey's double-jump ability, level layouts, and gameplay behaviour unchanged.
+- Refreshed the game and stylesheet cache keys. Created rollback branch `rollback/2026-12-28-before-honey-sprite-test` at the pre-change main commit.
+- Device verification is pending.
