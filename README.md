@@ -1,12 +1,12 @@
-# BAZWORLD
+# Bunny Quest
 
 **Eight Worlds — an original 32-level platform adventure.**
 
-BAZWORLD is a side-scrolling platform game built around responsive movement, jumping, collectible gems, roaming enemies, projectile combat, and long-form levels. Its structure takes inspiration from the straightforward progression of early home-console platform adventures while keeping its own characters, world, mechanics, art direction, names, and sound identity.
+Bunny Quest is a side-scrolling platform game built around responsive movement, jumping, collectible gems, roaming enemies, projectile combat, and long-form levels. Its structure takes inspiration from the straightforward progression of early home-console platform adventures while keeping its own characters, world, mechanics, art direction, names, and sound identity.
 
 ## Play
 
-Public game: https://bazzarn123-coder.github.io/Bazz-world/
+Public game: https://bazzarn123-coder.github.io/Bunny-Quest/
 
 The game uses plain HTML, CSS, and JavaScript. To run locally, open \`index.html\` in a modern browser or run:
 
@@ -65,7 +65,7 @@ Then open http://localhost:8000.
 - JavaScript
 - CSS
 
-All characters, names, level designs, art, audio, and story elements should remain original. BAZWORLD is an original project inspired by broad platform-game conventions, not a recreation of a particular existing game.
+All characters, names, level designs, art, audio, and story elements should remain original. Bunny Quest is an original project inspired by broad platform-game conventions, not a recreation of a particular existing game.
 
 ## Project links
 
@@ -74,4 +74,4 @@ All characters, names, level designs, art, audio, and story elements should rema
 
 ## Instructions for every future ChatGPT conversation
 
-**At the start of every new conversation about BAZWORLD, read `PROJECT_HISTORY.md` in full before replying, planning work, or changing any files.** It is the project's persistent handover and source of truth. It records what the user requested, decisions made, what was actually changed, relevant commits, tests, deployment status, outstanding tasks, and which changes are reversible or have been superseded. Do not ask the user to repeat information already recorded there. Before editing, inspect the current relevant files and recent commits. After every meaningful development session, update `PROJECT_HISTORY.md`, clearly separating completed work from plans and recording checks, playtests, deployment status, and rollback/reversal notes. Preserve this instruction in the README.
+**At the start of every new conversation about Bunny Quest, read `PROJECT_HISTORY.md` in full before replying, planning work, or changing any files.** It is the project's persistent handover and source of truth. It records what the user requested, decisions made, what was actually changed, relevant commits, tests, deployment status, outstanding tasks, and which changes are reversible or have been superseded. Do not ask the user to repeat information already recorded there. Before editing, inspect the current relevant files and recent commits. After every meaningful development session, update `PROJECT_HISTORY.md`, clearly separating completed work from plans and recording checks, playtests, deployment status, and rollback/reversal notes. Preserve this instruction in the README.
