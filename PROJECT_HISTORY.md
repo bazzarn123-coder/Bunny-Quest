@@ -3337,3 +3337,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key so devices load the change.
 - Files changed: game.js, index.html, and this history file. Marker coordinates, map editor, stars, artwork, and gameplay remain unchanged.
 - Validation: source position checks passed; JavaScript syntax and deployment verification pending.
+
+
+## 2026-12-29 — Raise Baz 20px to align with map stars
+
+- User requested that Baz be raised by 20 CSS pixels on the overworld to match the completion-star position.
+- Added a 20px upward adjustment to the map walker transform. The marker coordinates, completion-star positions, and horizontal placement are unchanged; the same adjustment applies to Baz's stationary and sliding map positions.
+- Updated the stylesheet cache key in `index.html` so browsers load the new positioning rule.
+- Files changed: `style.css`, `index.html`, and this history file.
+- Validation: confirmed the new transform is present and the previous map positioning logic remains unchanged. Deployment verification and phone visual confirmation are pending.
+- Scope: map-character vertical placement only; no level gameplay, marker coordinates, or star coordinates changed.
