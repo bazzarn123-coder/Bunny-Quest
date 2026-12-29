@@ -3827,6 +3827,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  }
  grid.appendChild(scene);
  setWalkerPosition(startIndex);scene.appendChild(walker);
+ window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  updateStartButton();
  const mapFocusIndex=advanceOnClose?targetLevel:startIndex;
  requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=markerPoints[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.85));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
