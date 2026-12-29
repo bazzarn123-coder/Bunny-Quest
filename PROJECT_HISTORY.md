@@ -3296,3 +3296,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing playable character names (Baz Bunny and Honey Bunny), character artwork, level designs, mechanics, and gameplay unchanged; those are part of Bunny Quest rather than the former project title.
 - Created rollback branch `rollback/2026-12-29-before-bunny-quest-rebrand` at the pre-change main commit.
 - Validation and GitHub Pages deployment verification pending.
+
+
+
+## 2026-12-29 — First Splash image fits the phone screen
+
+- User reported that the first splash/rotate-screen artwork was so enlarged that only a top corner was visible.
+- Root cause: the `#rotate-screen` overlay displayed the uploaded `first splash.jpg` without any image sizing constraints, so its intrinsic dimensions could overflow the fixed phone viewport.
+- Added sizing only to the image inside `#rotate-screen`: preserve its natural aspect ratio while constraining both maximum width and maximum height to the available overlay area, using `object-fit:contain`. This makes the entire image visible rather than cropping/zooming it. The later `splash.jpg` screen and gameplay are untouched.
+- CSS source updated; deployment and real-device confirmation pending.
