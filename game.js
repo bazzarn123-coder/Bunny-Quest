@@ -3715,8 +3715,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
-  walker.style.left='calc('+(markerPoints[index][0]/1193*100)+'% - 120px)';
-  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'% - 270px)';
+  walker.style.left='calc('+(markerPoints[index][0]/1193*100)+'% - 90px)';
+  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'% - 240px)';
   walkerPositionIndex=index;
  };
  const startButton=document.querySelector('#map-close');
@@ -3748,7 +3748,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
-     const nextLeft='calc('+(to[0]/1193*100)+'% - 120px)',nextTop='calc('+(to[1]/9544*100)+'% - 270px)';
+     const nextLeft='calc('+(to[0]/1193*100)+'% - 90px)',nextTop='calc('+(to[1]/9544*100)+'% - 240px)';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
