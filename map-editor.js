@@ -1,11 +1,11 @@
 (() => {
 'use strict';
-const KEY='bazworld-overworld-coordinates-v2';
-const MAP_W=1193,MAP_H=526;
+const KEY='bazworld-overworld-coordinates-v3-world-map';
+const MAP_W=1193,MAP_H=9544;
 const __mapEditorDiag=window.__bazMapDiag=window.__bazMapDiag||{tapSeq:0};
 function markerDiagnostic(action,marker,reason){if(!marker)return;marker.dataset.mapDiagId=marker.dataset.mapDiagId||('editor-level-'+marker.dataset.mapIndex+'-'+Date.now());window.__bazMapDiag.record({kind:'map-editor-marker-'+action,listenerSource:'map-editor',markerId:marker.dataset.mapDiagId,levelIndex:marker.dataset.mapIndex,reason,disabled:!!marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents,stack:new Error().stack});}
-const defaults=[[217.50577706066562,405.86243386094367],[285.46684542944047,372.8521690839074],[359.9003866237785,399.3898131714591],[419.4472373564537,394.8590320214087],[490.6445273236729,422.691176543485],[560,387],[633.0391665154602,402.6261531454173],[698.4112220510701,424.6329568244871],[794.2039857899834,417.51311554695644],[865.4012757572027,439.51997848445774],[918,394],[826.5663795464741,365.7322981771611],[830.4498691675469,309.4206700280993],[904.8834399905595,292.59189771634226],[868.637556612996,233.69123906901623],[776.081014472527,269.2905343443167],[671.8740627261888,275.76315503380096],[609.0909607663947,251.81451181529755],[534.0101811781027,277.7049353148031],[473.8160920514735,272.52684468905886],[365.72562105538776,278.99943574932735],[296.47004627003054,288.06108693707586],[246.63194921871198,225.27686772774558],[342.4246833289507,195.5028836662358],[428.50869338650733,134.01317970603762],[468.6381256424927,104.23921045913568],[534,126],[605.8547391679504,135.9549748016476],[669.9323179156523,144.36934614291826],[735.3043734512622,155.3727776116689],[805.2071866305735,145.66387620665827],[870.5793014235325,137.2494752361719]];
-const worldDefaults=[[244.04293638554708,480.9445849735489],[451.80963111294443,494.53704694056376],[952.1325834660622,477.70830425802245],[948.8963026102689,189.6775428232294],[677.0520291351695,326.24944233985633],[244.04293638554708,142.42756586191615],[369.6091106764606,71.22894568209948],[923.0064113080159,67.34538512009522]];
+const defaults=[[620.36,9448.56],[835.1,9257.68],[363.87,9066.8],[829.14,8875.92],[399.66,8226.93],[835.1,8036.05],[369.83,7845.17],[763.52,7654.29],[381.76,7005.3],[596.5,6814.42],[843.45,6623.54],[899.52,6432.66],[456.92,5802.75],[806.47,5611.87],[372.22,5420.99],[769.49,5230.11],[484.36,4581.12],[820.78,4390.24],[376.99,4199.36],[694.33,4008.48],[381.76,3388.12],[769.49,3197.24],[368.64,3006.36],[759.94,2815.48],[699.1,2223.75],[675.24,2004.24],[391.3,1813.36],[675.24,1574.76],[423.52,1154.82],[843.45,983.03],[410.39,763.52],[736.08,591.73]];
+const worldDefaults=[[238,8614],[238,7398],[238,6182],[238,4966],[238,3750],[238,2534],[238,1318],[596,191]];
 let saved=null,scene=null,markers=[],worldPins=[],stars=[],selected=null,drag=null,editing=false,controls=null;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
 function cloneDefaults(){return{levels:defaults.map(p=>p.slice()),worlds:worldDefaults.map(p=>p.slice())};}
@@ -17,7 +17,7 @@ function pointFromEvent(e){const r=scene.getBoundingClientRect();return[Math.max
 function ensureControls(){
  if(controls)return;
  controls=document.createElement('div');controls.className='map-editor-controls';
- controls.innerHTML='<button type="button" id="map-edit-toggle">EDIT MAP</button><label>X <input id="map-edit-x" type="number" min="0" max="1193" step="1"></label><label>Y <input id="map-edit-y" type="number" min="0" max="526" step="1"></label><button type="button" id="map-edit-save">SAVE</button><button type="button" id="map-edit-export">EXPORT COORDINATES</button><span class="map-editor-status" id="map-edit-status">Map positions are unchanged. Select EDIT MAP to move world and level pins.</span>';
+ controls.innerHTML='<button type="button" id="map-edit-toggle">EDIT MAP</button><label>X <input id="map-edit-x" type="number" min="0" max="1193" step="1"></label><label>Y <input id="map-edit-y" type="number" min="0" max="9544" step="1"></label><button type="button" id="map-edit-save">SAVE</button><button type="button" id="map-edit-export">EXPORT COORDINATES</button><span class="map-editor-status" id="map-edit-status">Map positions are unchanged. Select EDIT MAP to move world and level pins.</span>';
  const panel=document.querySelector('#map-screen .map-panel');const close=document.querySelector('#map-close');panel.insertBefore(controls,close);
  controls.querySelector('#map-edit-toggle').addEventListener('click',toggle);
  controls.querySelector('#map-edit-save').addEventListener('click',save);
