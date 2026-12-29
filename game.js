@@ -3715,8 +3715,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
-  walker.style.left=(markerPoints[index][0]/1193*100)+'%';
-  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'% - 150px)';
+  walker.style.left='calc('+(markerPoints[index][0]/1193*100)+'% - 150px)';
+  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'% - 300px)';
   walkerPositionIndex=index;
  };
  const startButton=document.querySelector('#map-close');
@@ -3748,7 +3748,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
-     const nextLeft=(to[0]/1193*100)+'%',nextTop='calc('+(to[1]/9544*100)+'% - 150px)';
+     const nextLeft='calc('+(to[0]/1193*100)+'% - 150px)',nextTop='calc('+(to[1]/9544*100)+'% - 300px)';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
@@ -3782,6 +3782,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  };
  scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
+ markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed');star.style.left=(point[0]/1193*100)+'%';star.style.top=(point[1]/9544*100)+'%';scene.appendChild(star);});
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
   const rect=scene.getBoundingClientRect();
