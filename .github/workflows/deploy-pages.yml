@@ -1,4 +1,4 @@
-name: Deploy BAZWORLD to GitHub Pages
+name: Deploy Bunny Quest to GitHub Pages
 
 on:
   push:
