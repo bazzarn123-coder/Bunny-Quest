@@ -1,8 +1,8 @@
-# Play BAZWORLD — Eight Worlds
+# Play Bunny Quest — Eight Worlds
 
 ## Public game
 
-https://bazzarn123-coder.github.io/Bazz-world/
+https://bazzarn123-coder.github.io/Bunny-Quest/
 
 The adventure contains eight worlds and four levels per world. Finish a stage to unlock the next one. Use the WORLD MAP button on the start screen, or press Escape during play, to view stage progression.
 
