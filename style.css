@@ -1237,3 +1237,38 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   #character-select .bunny-choice>span:last-child{font-size:8px;line-height:1.25;}
   #character-select .character-select-note{font-size:8px;margin:4px 0 0;}
 }
+
+
+/* Character-first refinement: remove card panels so the bunny artwork leads the choice. */
+#character-select .character-select-panel{
+  width:min(94vw,700px);max-width:700px;padding:18px 22px;overflow:visible;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+#character-select .bunny-choice{
+  padding:8px 8px 12px;border:0;border-radius:0;background:transparent;
+  box-shadow:none;overflow:visible;
+}
+#character-select .bunny-choice:hover,#character-select .bunny-choice:focus-visible{
+  border:0;background:transparent;transform:translateY(-3px);outline:none;
+}
+#character-select .bunny-choice:active{background:transparent;transform:translateY(1px);}
+#character-select .bunny-portrait{
+  width:158px;height:223px;filter:drop-shadow(0 9px 7px #07182c99);
+}
+#character-select .bunny-choice strong{font-size:18px;color:#fff0a8;text-shadow:0 2px 3px #10243b;}
+#character-select .bunny-choice small{margin-top:1px;}
+#character-select .bunny-choice>span:last-child{max-width:230px;}
+#character-select .character-select-note{margin-top:7px;}
+@media(max-width:520px){
+  #character-select .character-select-panel{padding:12px 8px;}
+  #character-select .bunny-choice{padding:5px 3px 9px;}
+  #character-select .bunny-portrait{width:112px;height:158px;}
+  #character-select .bunny-choice strong{font-size:13px;}
+}
+@media (hover:none) and (max-width:950px) and (orientation:landscape){
+  #character-select .character-select-panel{width:min(90vw,560px);padding:7px 10px;}
+  #character-select .character-select-panel h2{font-size:21px;margin:4px 0 2px;}
+  #character-select .bunny-choice{padding:3px 5px 6px;}
+  #character-select .bunny-portrait{width:92px;height:130px;}
+  #character-select .bunny-choice strong{font-size:12px;}
+}
