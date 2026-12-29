@@ -3248,3 +3248,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept Baz Bunny, Honey's double-jump ability, level layouts, and gameplay behaviour unchanged.
 - Refreshed the game and stylesheet cache keys. Created rollback branch `rollback/2026-12-28-before-honey-sprite-test` at the pre-change main commit.
 - Device verification is pending.
+
+
+## 2026-12-29 — Restyle the bunny character selection
+
+- Reworked the character-choice screen to feel more like a playful character introduction than two large menu boxes.
+- Removed the heavy panel/card treatment, increased the bunny portraits, and retained two clearly separated, touch-friendly choices.
+- Kept the character names, abilities, selection logic, sprites, and gameplay unchanged.
+- Created rollback branch `rollback/2026-12-29-before-playful-character-select` at `8638c728e573f121d1ad58f4229477ff79e249b3`.
+- GitHub Pages deployment check pending.
