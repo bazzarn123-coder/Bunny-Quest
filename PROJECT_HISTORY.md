@@ -3328,3 +3328,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game.js `04c61fd10049a1cdd5adb381ab7642724ab0419b`; map-editor.js `950f84bf4cd1dbe67feb0456b56016ff9a2a26a0`; index.html `5bdf47c63a1b170ffbca0ffcd867d245cda2fa1e`.
 - Validation: coordinate array contains 32 level positions; separate ring is preserved. JavaScript syntax validation and GitHub Pages deployment verification are pending. No phone visual test has been performed.
 - Scope: world-map coordinates and temporary map-editor defaults only. Level gameplay, level content, character abilities, and progression rules are unchanged. The editor remains temporary and removable after alignment is confirmed.
+
+
+## 2026-12-29 — Anchor Baz's feet directly on map markers
+
+- Removed the fixed 50 px left and 210 px upward offsets from Baz's initial map position and animated destinations.
+- Baz's map position now uses the marker coordinate directly, with no additional pixel translation; this makes his feet align to the marker anchor.
+- Updated the game script cache key so devices load the change.
+- Files changed: game.js, index.html, and this history file. Marker coordinates, map editor, stars, artwork, and gameplay remain unchanged.
+- Validation: source position checks passed; JavaScript syntax and deployment verification pending.
