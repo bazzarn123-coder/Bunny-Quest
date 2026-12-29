@@ -27,7 +27,11 @@ const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen',
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
 const TEST_LEVEL_SELECT=false; // Only completed stages appear as selectable on the map.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,gameLives=5,cumulativeGoldCoins=0,nextHeartCoinMilestone=50,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,levelTimeRemaining=120,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;
-const COMPLETED_LEVELS_KEY='bazworld-completed-levels-v1',LAST_MAP_LOCATION_KEY='bazworld-last-map-location-v1',MAP_WORLD_KEY='bazworld-map-world-v1';
+const COMPLETED_LEVELS_KEY='bunnyquest-completed-levels-v1',LAST_MAP_LOCATION_KEY='bunnyquest-last-map-location-v1',MAP_WORLD_KEY='bunnyquest-map-world-v1';
+function migrateLocalStorageKey(oldKey,newKey){try{if(localStorage.getItem(newKey)===null){const value=localStorage.getItem(oldKey);if(value!==null)localStorage.setItem(newKey,value);}}catch(e){}}
+migrateLocalStorageKey('bazworld-completed-levels-v1',COMPLETED_LEVELS_KEY);
+migrateLocalStorageKey('bazworld-last-map-location-v1',LAST_MAP_LOCATION_KEY);
+migrateLocalStorageKey('bazworld-map-world-v1',MAP_WORLD_KEY);
 let bonusLifeAwardedThisRun=false,bonusLifePickup=null;
 let completedLevels=new Set(),mapLocation=0,mapWorld=0,mapAdvancePending=false;
 try{const saved=JSON.parse(localStorage.getItem(COMPLETED_LEVELS_KEY)||'[]');if(Array.isArray(saved))completedLevels=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVEL_COUNT));}catch(e){}
@@ -2927,7 +2931,7 @@ function update(dt){
      e.frameIndex=10;
      if(e.deathTimer<=0){
       e.alive=false;running=false;
-      document.querySelector('#win-eyebrow').textContent='BAZWORLD';
+      document.querySelector('#win-eyebrow').textContent='BUNNY QUEST';
       document.querySelector('#win-title').textContent='CONGRATULATIONS!';
       document.querySelector('#win-copy').textContent='You saved the world. You defeated the Rat Boss!';
       document.querySelector('.advance-note').style.display='none';
@@ -3370,8 +3374,9 @@ function update(dt){
 }
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
-const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export3':index===31?'bazworld-platform-layout-world84-lastbeacon-export2':EDITOR_LAYOUT_PREFIX+index;}
+const EDITOR_LAYOUT_PREFIX='bunnyquest-platform-layout-v1-';
+function editorLayoutKey(index){return index===0?'bunnyquest-platform-layout-world11-export2':index===1?'bunnyquest-platform-layout-daisyrun-export2':index===2?'bunnyquest-platform-layout-world13-oldmill-export1':index===3?'bunnyquest-platform-layout-world14-waspqueen-export1':index===18?'bunnyquest-platform-layout-world53-crystalriver-export2':index===19?'bunnyquest-platform-layout-world54-deepstonevault-export1':index===30?'bunnyquest-platform-layout-world83-nightfallbridge-export3':index===31?'bunnyquest-platform-layout-world84-lastbeacon-export2':EDITOR_LAYOUT_PREFIX+index;}
+function legacyEditorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export3':index===31?'bazworld-platform-layout-world84-lastbeacon-export2':'bazworld-platform-layout-v1-'+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');
@@ -3434,7 +3439,7 @@ function editorRemoveArtwork(item){
 function applySavedEditorLayout(index){
  editorDeletedIds=new Set();editorAddedCounter=0;
  try{
-  const saved=JSON.parse(localStorage.getItem(editorLayoutKey(index))||'null');if(!saved)return;
+  const currentKey=editorLayoutKey(index),legacyKey=legacyEditorLayoutKey(index);let savedText=localStorage.getItem(currentKey);if(savedText===null){savedText=localStorage.getItem(legacyKey);if(savedText!==null)localStorage.setItem(currentKey,savedText);}const saved=JSON.parse(savedText||'null');if(!saved)return;
   const initial=editorPlatformList();
   if(Array.isArray(saved)){
    saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const item=initial[i];if(item)editorApplyRecord({...item,x:v.x,y:v.y,w:v.w,h:v.h||item.h,leftY:v.y,rightY:v.y});else{const ref=level>=12&&level<=15?{x:v.x,y:v.y,w:v.w,h:v.h||48}:[v.x,v.y,v.w,v.h||18];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(v.x,v.y,v.w);}editorMeta(ref,'added-legacy-'+i);}});editorRefreshArtwork();return;
@@ -3825,7 +3830,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  updateStartButton();
  const mapFocusIndex=advanceOnClose?targetLevel:startIndex;
  requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=markerPoints[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.85));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
- const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
+ const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BUNNY QUEST MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
 function chooseBunnyForLevel(index){pendingBunnyLevel=index;running=false;mapScreen.classList.add('hidden');startScreen.classList.add('hidden');document.querySelector('#character-select').classList.remove('hidden');}
@@ -3887,7 +3892,7 @@ function activateStart(e){
  enterFullscreen();
  try{if(completedLevels.size){mapWorld=firstIncompleteWorld();showMap(mapWorld,true);}else{chooseBunnyForLevel(0);}}
  catch(error){
-  console.error('BAZWORLD could not start:',error);
+  console.error('Bunny Quest could not start:',error);
   const note=document.querySelector('#message');
   note.textContent='The level could not start: '+(error&&error.message?error.message:'unknown error');
   note.style.pointerEvents='auto';
