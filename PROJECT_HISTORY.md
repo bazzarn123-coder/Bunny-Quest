@@ -3305,3 +3305,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Root cause: the `#rotate-screen` overlay displayed the uploaded `first splash.jpg` without any image sizing constraints, so its intrinsic dimensions could overflow the fixed phone viewport.
 - Added sizing only to the image inside `#rotate-screen`: preserve its natural aspect ratio while constraining both maximum width and maximum height to the available overlay area, using `object-fit:contain`. This makes the entire image visible rather than cropping/zooming it. The later `splash.jpg` screen and gameplay are untouched.
 - CSS source updated; deployment and real-device confirmation pending.
+
+
+## 2026-12-29 — Restore temporary overworld map-coordinate editor
+
+- User reported that the 32 map markers are misaligned on the phone and requested a temporary editor to realign them.
+- Restored the prior dedicated `map-editor.js` coordinate editor, including touch-drag handles for all 32 level markers and the separate current-level highlight ring, numeric X/Y adjustment, local browser save, and coordinate export/copy controls. The editor is available from the map screen and is inactive until EDIT POSITIONS is pressed.
+- Reconnected the editor to the current continuous-map renderer with a map-rendered event. The game click handler already reads the editor's coordinate array and ignores map taps while editing; completion stars are moved with their corresponding markers.
+- Added the editor script to `index.html` and refreshed the game/editor cache keys. Created rollback branch `rollback/2026-12-29-before-temporary-map-editor` at pre-change commit `adc7a9a185f58a8c5e8390c0625ebdd408c68504`.
+- Files changed: `game.js`, `index.html`, new `map-editor.js`, and this history file. No level gameplay or map artwork changed.
+- Validation: JavaScript syntax parsing passed for `game.js` and `map-editor.js`. GitHub Pages deployment verification and phone alignment remain outstanding. Drag the numbered pins onto the printed map numbers, save, and export the adjusted coordinates.
+- Reversibility: remove the `map-editor.js` script include and file, remove the map-rendered event, and restore the prior game cache key; the rollback branch preserves the exact pre-editor state.
