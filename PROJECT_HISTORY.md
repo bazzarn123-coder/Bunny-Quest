@@ -3316,3 +3316,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html`, new `map-editor.js`, and this history file. No level gameplay or map artwork changed.
 - Validation: JavaScript syntax parsing passed for `game.js` and `map-editor.js`. GitHub Pages deployment verification and phone alignment remain outstanding. Drag the numbered pins onto the printed map numbers, save, and export the adjusted coordinates.
 - Reversibility: remove the `map-editor.js` script include and file, remove the map-rendered event, and restore the prior game cache key; the rollback branch preserves the exact pre-editor state.
+
+
+## 2026-12-29 — Apply user-aligned world-map coordinates
+
+- User supplied the final coordinate set for the 1193 × 9544 world-map artwork: 32 level marker positions in level order, plus a separate highlight ring at [620.36, 9448.56].
+- Replaced the 32 hard-coded map marker coordinates in `game.js` with the supplied level positions. This also aligns map selection hit-testing, completion stars, and Baz's node destinations because those features share the marker array.
+- Updated `map-editor.js` defaults to the same 32 level positions and the separate ring position. Changed its browser storage key to a new Bunny Quest v4 key so old temporary editor coordinates cannot override the supplied positions.
+- Bumped the `game.js` and `map-editor.js` cache keys in `index.html`.
+- Files changed: `game.js`, `map-editor.js`, `index.html`, and this history.
+- Commits: game.js `04c61fd10049a1cdd5adb381ab7642724ab0419b`; map-editor.js `950f84bf4cd1dbe67feb0456b56016ff9a2a26a0`; index.html `5bdf47c63a1b170ffbca0ffcd867d245cda2fa1e`.
+- Validation: coordinate array contains 32 level positions; separate ring is preserved. JavaScript syntax validation and GitHub Pages deployment verification are pending. No phone visual test has been performed.
+- Scope: world-map coordinates and temporary map-editor defaults only. Level gameplay, level content, character abilities, and progression rules are unchanged. The editor remains temporary and removable after alignment is confirmed.
