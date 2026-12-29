@@ -1190,3 +1190,50 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   .bunny-choice>span:last-child{font-size:9px;line-height:1.3;}
   .character-select-note{font-size:9px;margin:5px 0 0;}
 }
+
+
+/* Playful, character-led selection: let the bunnies stand out instead of using heavy menu cards. */
+#character-select .character-select-panel{
+  width:min(94vw,700px);max-width:700px;padding:22px 26px;max-height:94%;
+  border:0;border-radius:26px;
+  background:radial-gradient(ellipse at 50% 0%,#477da9f2 0%,#24496ff2 58%,#173451f2 100%);
+  box-shadow:0 0 0 3px #f7d36a,0 0 0 7px #6b452e,0 18px 55px #0009;
+}
+#character-select .character-select-panel h2{color:#ffe36e;text-shadow:2px 3px 0 #9b4d38;margin:10px 0 4px;}
+#character-select .character-select-panel .eyebrow{color:#baffd9;}
+.bunny-choice-grid{gap:22px;margin:12px 0 8px;}
+#character-select .bunny-choice{
+  min-height:0;padding:12px 10px 14px;gap:5px;
+  border:2px solid #ffffff42;border-radius:22px;
+  background:radial-gradient(ellipse at 50% 24%,#ffffff35 0%,#ffffff12 68%,#ffffff08 100%);
+  color:#fff4cf;box-shadow:none;margin:0;
+  transition:transform .14s ease,background .14s ease,border-color .14s ease;
+}
+#character-select .bunny-choice:hover,#character-select .bunny-choice:focus-visible{
+  background:radial-gradient(ellipse at 50% 24%,#fff7c966 0%,#ffffff20 70%);
+  border-color:#ffe36e;transform:translateY(-3px);outline:none;
+}
+#character-select .bunny-choice:active{transform:translateY(1px);}
+#character-select .bunny-portrait{width:132px;height:186px;filter:drop-shadow(0 7px 5px #08172b88);}
+#character-select .bunny-choice strong{color:#fff0a8;font-size:17px;text-shadow:0 2px 2px #10243b;}
+#character-select .bunny-choice small{padding:4px 10px;border:1px solid #fff4b4;border-radius:20px;background:linear-gradient(#fff08a,#f3ad3f);color:#58351f;font-size:10px;}
+#character-select .bunny-choice>span:last-child{max-width:250px;color:#f0f6ff;font-size:10px;line-height:1.4;}
+#character-select .character-select-note{margin:8px 0 0;color:#e5efff;font-size:10px;}
+@media(max-width:520px){
+  #character-select .character-select-panel{padding:17px 12px;border-radius:20px;}
+  .bunny-choice-grid{gap:10px;margin:8px 0 6px;}
+  #character-select .bunny-choice{padding:8px 5px 10px;border-radius:16px;}
+  #character-select .bunny-portrait{width:98px;height:138px;}
+  #character-select .bunny-choice strong{font-size:13px;}
+  #character-select .bunny-choice>span:last-child{font-size:9px;}
+}
+@media (hover:none) and (max-width:950px) and (orientation:landscape){
+  #character-select .character-select-panel{width:min(90vw,560px);padding:10px 14px;}
+  #character-select .character-select-panel h2{font-size:22px;margin:5px 0 3px;}
+  #character-select .bunny-choice{padding:6px 7px 8px;gap:3px;}
+  #character-select .bunny-portrait{width:76px;height:107px;}
+  #character-select .bunny-choice strong{font-size:12px;}
+  #character-select .bunny-choice small{font-size:8px;padding:2px 7px;}
+  #character-select .bunny-choice>span:last-child{font-size:8px;line-height:1.25;}
+  #character-select .character-select-note{font-size:8px;margin:4px 0 0;}
+}
