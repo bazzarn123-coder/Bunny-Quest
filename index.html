@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#10172b" />
-  <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
-  <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261229-baz-map-left-up-2x-stars1" />
+  <meta name="description" content="Bunny Quest — an original 32-level platform adventure across eight worlds." />
+  <title>Bunny Quest — Eight Worlds, One Adventure</title>
+  <link rel="stylesheet" href="./style.css?v=20261229-bunny-quest-brand1" />
 </head>
 <body>
   <main id="game-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">B</span><div><strong>BAZWORLD</strong><small>EIGHT WORLDS · 32 LEVELS</small></div></div>
+      <div class="brand"><span class="brand-mark">BQ</span><div><strong>BUNNY QUEST</strong><small>EIGHT WORLDS · 32 LEVELS</small></div></div>
       <div class="hud" aria-label="Game status">
         <div class="hud-item hud-hearts"><span class="hud-label">HEARTS</span><strong id="lives">♥ ♥ ♥</strong></div>
         <div class="hud-item hud-game-lives"><span class="hud-label">LIVES</span><strong id="game-lives">5</strong></div>
@@ -30,12 +30,12 @@
     <div id="world64-bird-counter" class="world64-bird-counter hidden" aria-live="polite">BIRDS LEFT · 10</div>
     <div id="world53-red-counter" class="world53-red-counter hidden" aria-live="polite">BONUS COINS · 0/10</div>
     <div id="world82-coin-counter" class="world82-coin-counter hidden" aria-live="polite">BONUS COINS · 0/10</div>
-    <section id="stage" aria-label="BAZWORLD game">
+    <section id="stage" aria-label="Bunny Quest game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas><button id="return-map-button" class="return-map-button" type="button" aria-label="Return to world map">RETURN TO MAP</button>
       <div id="editor-launchers" aria-label="Editor controls"><button id="edit-level-button" class="editor-launch" type="button">PLATFORM EDITOR</button><button id="foreground-editor-button" class="editor-launch" type="button">FOREGROUND IMAGE</button><button id="boundary-editor-button" class="editor-launch" type="button">INVISIBLE BOUNDARY</button><button id="sprite-editor-button" class="editor-launch" type="button">SPRITE EDITOR</button><button id="hitbox-toggle" class="editor-launch hitbox-toggle" type="button" aria-pressed="false">HITBOXES OFF</button></div>
       <button id="coin-editor-button" class="editor-launch" type="button">COIN EDITOR</button>
       <div id="loading">GETTING THE WORLD READY…</div>
-      <div id="splash-screen" role="button" tabindex="0" aria-label="Tap anywhere to enter the world map"><img src="./splash.jpg?v=20261225-splash-screen1" alt="BAZWORLD adventure splash screen" draggable="false" /></div>
+      <div id="splash-screen" role="button" tabindex="0" aria-label="Tap anywhere to enter the world map"><img src="./splash.jpg?v=20261225-splash-screen1" alt="Bunny Quest adventure splash screen" draggable="false" /></div>
       <div id="world44-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world44-intro-title"><div class="panel"><div class="eyebrow">WORLD 4 · LEVEL 4</div><h2 id="world44-intro-title">THORNROOT HALL</h2><p>ELIMINATE EVERY ROCK MONSTER TO UNLOCK THE EXIT.</p><button id="world44-intro-start" type="button">START LEVEL</button></div></div>
       <div id="world13-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world13-intro-title"><div class="panel"><div class="eyebrow">WORLD 1 · LEVEL 1.3</div><h2 id="world13-intro-title">MEADOW LEAF HUNT</h2><p>COLLECT ALL TEN SPECIAL LEAVES TO OPEN THE EXIT. SEARCH THE MEADOW PATHS AND HIGHER PLATFORMS — FIND EVERY LEAF TO COMPLETE THE LEVEL.</p><button id="world13-intro-start" type="button">START LEAF HUNT</button></div></div>
       <div id="world43-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world43-intro-title"><div class="panel"><div class="eyebrow">WORLD 4 · LEVEL 4.3</div><h2 id="world43-intro-title">EMERALD CRYSTAL HUNT</h2><p>COLLECT ALL TEN EMERALD BONUS CRYSTALS SCATTERED ALONG THE CAVERN PATH. FIND EVERY ONE TO UNLOCK THE EXIT.</p><button id="world43-intro-start" type="button">START CRYSTAL HUNT</button></div></div>
@@ -76,7 +76,7 @@
       <div id="start-screen" class="overlay">
         <div class="panel">
           <div class="eyebrow">32 LEVELS · 8 ORIGINAL WORLDS</div>
-          <h1>BAZ<span>WORLD</span></h1>
+          <h1>BUNNY<span> QUEST</span></h1>
           <p>Run, leap, explore. Eight worlds stand between you and the final beacon.</p>
           <button id="start-button">START WORLD 1-1</button>
           <button id="map-button" class="secondary">WORLD MAP</button>
@@ -90,7 +90,7 @@
         <div class="panel"><div class="eyebrow">ADVENTURE PAUSED</div><h2>TRY AGAIN?</h2><p>This level is still waiting to be conquered.</p><button id="retry-button">RESTART LEVEL</button></div>
       </div>
       <div id="map-screen" class="overlay hidden">
-        <div class="panel map-panel"><div class="eyebrow">BAZWORLD EXPEDITION</div><h2>THE OVERWORLD</h2><p>Follow the winding path. Each raised block is a level; complete all four to reach the next world.</p><div class="map-controller-row"><button id="controller-help-button" class="secondary" type="button">CONTROLLER SETTINGS</button></div><p id="controller-help" class="controller-help" hidden>CONTROLLER SUPPORT IS ACTIVE. MAP: D-PAD / LEFT STICK TO CHOOSE A LEVEL, A / CROSS TO START. GAME: LEFT STICK TO MOVE, A / CROSS TO JUMP, X / SQUARE OR B / CIRCLE TO FIRE.</p><div id="level-grid" aria-label="Current world map with four levels"></div></div><button id="map-close" class="map-start-button" type="button">START LEVEL</button>
+        <div class="panel map-panel"><div class="eyebrow">BUNNY QUEST EXPEDITION</div><h2>THE OVERWORLD</h2><p>Follow the winding path. Each raised block is a level; complete all four to reach the next world.</p><div class="map-controller-row"><button id="controller-help-button" class="secondary" type="button">CONTROLLER SETTINGS</button></div><p id="controller-help" class="controller-help" hidden>CONTROLLER SUPPORT IS ACTIVE. MAP: D-PAD / LEFT STICK TO CHOOSE A LEVEL, A / CROSS TO START. GAME: LEFT STICK TO MOVE, A / CROSS TO JUMP, X / SQUARE OR B / CIRCLE TO FIRE.</p><div id="level-grid" aria-label="Current world map with four levels"></div></div><button id="map-close" class="map-start-button" type="button">START LEVEL</button>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div id="move-joystick" class="move-joystick" aria-label="Joystick"><span class="joystick-arrow joystick-up">▲</span><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-arrow joystick-down">▼</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
