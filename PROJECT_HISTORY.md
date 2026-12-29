@@ -3354,5 +3354,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a map-camera follow routine that keeps Baz's on-screen vertical centre aligned with the map viewport centre during his travel between level markers. The initial map view is centred on Baz as well.
 - Manual scroll attempts are returned to Baz's centred position, so the map rather than Baz remains the moving visual reference. Added half-viewport scroll padding above and below the artwork so Baz can remain centred near the first and last markers.
 - Changed files: `game.js`, `style.css`, and `index.html` (cache keys).
-- Validation: source edits were checked for exact target-block matches. JavaScript syntax and live phone behaviour still need validation after commit/deployment; no deployment is claimed here.
+- Validation: JavaScript syntax passed with the updated game source. The later full-screen map padding override was also adjusted so the top and bottom half-viewport buffers both remain active. Live phone behaviour still needs user testing after deployment; no deployment is claimed here.
 - Reversibility: isolated to the overworld map camera and its scroll container; level marker coordinates, Baz's 20px vertical adjustment, progression, and gameplay are unchanged.
