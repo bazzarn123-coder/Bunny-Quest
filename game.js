@@ -3729,9 +3729,6 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   const delta=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
   grid.scrollTop+=delta;
  };
- grid.addEventListener('scroll',()=>{
-  if(!walkerMoving)requestAnimationFrame(centerMapOnWalker);
- },{passive:true});
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
   startButton.textContent=levelLabel(selectedLevel);
