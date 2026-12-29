@@ -3714,10 +3714,9 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
  const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
- const mapPoints=()=>scene.__bazMapCoordinates||markerPoints;
  const setWalkerPosition=index=>{
-  walker.style.left=(mapPoints()[index][0]/1193*100)+'%';
-  walker.style.top=(mapPoints()[index][1]/9544*100)+'%';
+  walker.style.left=(markerPoints[index][0]/1193*100)+'%';
+  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'% - 150px)';
   walkerPositionIndex=index;
  };
  const startButton=document.querySelector('#map-close');
@@ -3739,7 +3738,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   (async()=>{
    while(true){
     while(walkerPositionIndex!==walkDestination){
-     const from=mapPoints()[walkerPositionIndex],to=mapPoints()[walkDestination];
+     const from=markerPoints[walkerPositionIndex],to=markerPoints[walkDestination];
      const next=walkDestination;
      const dx=to[0]-from[0],dy=to[1]-from[1],adx=Math.abs(dx),ady=Math.abs(dy);
      let directionRow;
@@ -3749,7 +3748,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
-     const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/9544*100)+'%';
+     const nextLeft=(to[0]/1193*100)+'%',nextTop='calc('+(to[1]/9544*100)+'% - 150px)';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
@@ -3821,11 +3820,10 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   scene.appendChild(windmillFlag);
  }
  grid.appendChild(scene);
- window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  setWalkerPosition(startIndex);scene.appendChild(walker);
  updateStartButton();
  const mapFocusIndex=advanceOnClose?targetLevel:startIndex;
- requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=mapPoints()[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.85));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
+ requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=markerPoints[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.85));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
