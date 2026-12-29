@@ -3347,3 +3347,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `style.css`, `index.html`, and this history file.
 - Validation: confirmed the new transform is present and the previous map positioning logic remains unchanged. Deployment verification and phone visual confirmation are pending.
 - Scope: map-character vertical placement only; no level gameplay, marker coordinates, or star coordinates changed.
+
+## Overworld camera follows Baz — 29 December 2026
+
+- User requested that Baz remain centred on screen while the world map scrolls, with the map moving around him.
+- Added a map-camera follow routine that keeps Baz's on-screen vertical centre aligned with the map viewport centre during his travel between level markers. The initial map view is centred on Baz as well.
+- Manual scroll attempts are returned to Baz's centred position, so the map rather than Baz remains the moving visual reference. Added half-viewport scroll padding above and below the artwork so Baz can remain centred near the first and last markers.
+- Changed files: `game.js`, `style.css`, and `index.html` (cache keys).
+- Validation: source edits were checked for exact target-block matches. JavaScript syntax and live phone behaviour still need validation after commit/deployment; no deployment is claimed here.
+- Reversibility: isolated to the overworld map camera and its scroll container; level marker coordinates, Baz's 20px vertical adjustment, progression, and gameplay are unchanged.
