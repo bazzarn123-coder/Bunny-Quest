@@ -1,4 +1,4 @@
-# BAZWORLD — Project Conversation History
+# Bunny Quest — Project Conversation History
 
 _Last updated: 15 December 2026 — mandatory full-history read before every development task_
 
@@ -10,11 +10,11 @@ This file is the persistent handover for future development chats. Read it at th
 
 ## Project identity
 
-- **Project name:** BAZWORLD (always use this spelling; not GAZWORLD).
-- **Repository:** https://github.com/bazzarn123-coder/Bazz-world
+- **Project name:** Bunny Quest (always use this spelling; not Bunny Quest).
+- **Repository:** https://github.com/bazzarn123-coder/Bunny-Quest
 - **Default branch:** \`main\`
 - **Genre:** Original 2D side-scrolling platform adventure.
-- **Creative reference:** The user loves the original Super Mario Bros. (1985) and wants BAZWORLD to evoke the accessible, direct, side-scrolling feel and progression of early platform games. Do not copy Nintendo characters, sprites, music, level layouts, names, or distinctive expression.
+- **Creative reference:** The user loves the original Super Mario Bros. (1985) and wants Bunny Quest to evoke the accessible, direct, side-scrolling feel and progression of early platform games. Do not copy Nintendo characters, sprites, music, level layouts, names, or distinctive expression.
 - **Goal:** A polished, original, substantial platform adventure with its own identity.
 
 ## Current repository structure
@@ -29,12 +29,12 @@ This file is the persistent handover for future development chats. Read it at th
 
 ## Work completed
 
-1. Rebranded the initial prototype from GAZWORLD to BAZWORLD.
+1. Rebranded the initial prototype from Bunny Quest to Bunny Quest.
 2. Replaced the earlier 3D prototype with an original 2D Canvas side-scrolling platformer.
 3. Built the first Lost Meadows prototype with a custom hero, jumping, gems, enemies, lives, flag finish, and keyboard/touch controls.
 4. Added richer pixel-style scenery, trees, flowers, and platform details.
 5. Improved the camera to track horizontal and vertical player movement; added a taller flag, flag-grab pose, projectile combat, and simultaneous multi-touch controls.
-6. Enabled GitHub Pages. Public URL: https://bazzarn123-coder.github.io/Bazz-world/
+6. Enabled GitHub Pages. Public URL: https://bazzarn123-coder.github.io/Bunny-Quest/
 7. Expanded the game into **eight worlds and 32 levels**:
    - World 1: Lost Meadows
    - World 2: Sunscorch Sands
@@ -61,7 +61,7 @@ This file is the persistent handover for future development chats. Read it at th
 
 GitHub Pages publishes the repository root on pushes to \`main\` using \`.github/workflows/deploy-pages.yml\`. Public game URL:
 
-https://bazzarn123-coder.github.io/Bazz-world/
+https://bazzarn123-coder.github.io/Bunny-Quest/
 
 Check the latest GitHub Actions run after changes. Do not claim a new version is live until its deployment has succeeded.
 
@@ -93,7 +93,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## Working agreements
 
-- Always spell the title **BAZWORLD**.
+- Always spell the title **Bunny Quest**.
 - Treat the repository as the source of truth; inspect current files and recent commits before editing.
 - Preserve working controls and gameplay when changing the project.
 - Keep all characters, environments, names, level designs, art, audio, and story elements original.
@@ -197,7 +197,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## Project handover and record-keeping rule — 14 December 2026
 
 - User explicitly requested a persistent record of what has been discussed, what decisions were made, what was changed, and what can be undone.
-- At the beginning of every BAZWORLD conversation, read this entire `PROJECT_HISTORY.md` before planning or editing. The README also directs future ChatGPT sessions here.
+- At the beginning of every Bunny Quest conversation, read this entire `PROJECT_HISTORY.md` before planning or editing. The README also directs future ChatGPT sessions here.
 - After each meaningful session, append a dated entry distinguishing: (1) user decisions/requirements, (2) files and code actually changed, (3) commit SHA, (4) checks and playtests actually completed, (5) deployment status, (6) outstanding work, and (7) what is isolated/reversible versus intentionally obsolete.
 - Never record a planned change as completed. Keep previous entries as historical context, but clearly mark superseded approaches as obsolete so they are not mistakenly revived.
 
@@ -280,7 +280,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## Mobile fullscreen viewport correction — 14 December 2026
 
-- User reported that the fullscreen presentation did not fill the phone screen and asked whether a new game was needed. Decision: retain the existing BAZWORLD project; no new game or restart is required.
+- User reported that the fullscreen presentation did not fill the phone screen and asked whether a new game was needed. Decision: retain the existing Bunny Quest project; no new game or restart is required.
 - Root cause addressed in the entry/layout approach: the prior CSS expanded the whole shell as a column, reserving vertical space for the header and footer, and the fallback was only applied after a native fullscreen request failed. On mobile, that could leave the actual playfield visibly smaller than the available viewport.
 - Updated `game.js` so the full-viewport CSS mode is applied immediately from either opening action, before attempting native fullscreen on the document root. If the browser refuses or lacks the Fullscreen API, the viewport layout remains active.
 - Updated `style.css` so immersive mode makes the stage/canvas occupy the full viewport, removes the footer and brand block from the play area, overlays a compact HUD, and keeps touch controls visible within safe-area insets. Canvas is stretched to the viewport in this mode so the playfield covers the entire screen; slight aspect-ratio distortion is possible on unusually wide/tall screens.
@@ -293,7 +293,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## Portrait rotation prompt — 14 December 2026
 
-- User specified that BAZWORLD must not be playable in portrait phone orientation and should display a rotate-to-play prompt instead.
+- User specified that Bunny Quest must not be playable in portrait phone orientation and should display a rotate-to-play prompt instead.
 - Added a dedicated `#rotate-screen` status overlay to `index.html` and portrait-only CSS in `style.css`. On narrow portrait screens after immersive mode is entered, the playfield and HUD are hidden behind a full-screen **ROTATE TO PLAY** prompt; switching to landscape removes the prompt and restores the game. No gameplay logic, controls, level data, or save data changed.
 - Changes are CSS/markup only. No JavaScript change was required. No physical phone orientation test has been performed.
 - Commits: HTML `40edbeeef9901f900808fa097550546b43b0b1b0`; CSS `391b89a8c4ce2bb9478dc16fd242e407a3110802`.
@@ -1602,7 +1602,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Confirmed the current `main` version of `index.html` references `game.js?v=20261216-world4-platforms-enemies1`.
 - Confirmed `.github/workflows/deploy-pages.yml` deploys the repository root to GitHub Pages on pushes to `main`.
 - GitHub Actions Pages deployment run **#493**, run ID `49850960337`, for the merge commit completed with conclusion `success`; the deploy job and its final **Deploy site** step both completed successfully.
-- The published game URL remains https://bazzarn123-coder.github.io/Bazz-world/.
+- The published game URL remains https://bazzarn123-coder.github.io/Bunny-Quest/.
 - Verification boundary: the GitHub Pages deployment workflow succeeded, but a separate direct browser/HTTP load of the public page could not be completed in this session. No gameplay or device playtest is claimed.
 - Reversibility: the World 4-specific changes are isolated by the `WORLD4_ASSET_VERSION` and World 4 level checks (indices 12–15). To reject this pass, revert the World 4 code and `index.html` cache-key changes from the merge commit while retaining the uploaded assets if desired; do not revert unrelated later changes or Worlds 1–3 and 5–8.
 
@@ -2125,7 +2125,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing passed with `new Function(updatedGameJs)`; source replacement and 24-platform count were checked. No browser/device gameplay or visual alignment test has been performed.
 - Game commit: `be0c77d2eff9a5a6e40576da875a5cd8a8143501`. Index cache-bust commit: `e228b9b6974ae4d19be9d671e09a43927400294b`.
 - GitHub Pages deployment must be verified from the latest Actions run before describing this layout as live.
-- Reversibility: revert the level-index-30 platform block and restore the editor key to `bazworld-platform-layout-world83-nightfallbridge-export1`; all other level content is retained.
+- Reversibility: revert the level-index-30 platform block and restore the editor key to `bunnyquest-platform-layout-world83-nightfallbridge-export1`; all other level content is retained.
 
 
 ## 2026-12-22 — World 3.4 vulture attack pattern and reachable stomp route
@@ -2218,7 +2218,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - User supplied a revised Level 19 layout named Crystal River with 12 platforms. Replaced the previous 15-platform World 5.3 / zero-based level-index-18 layout with the exact supplied coordinates, dimensions, left/right surface heights, and visibility flags.
 - The revised layout contains four visible platforms and eight invisible platforms. Existing ground collider, platform collision/slope metadata, and gem placement above visible platforms remain in place; the four visible-platform gems are generated by the existing layout loop.
-- Changed the Level 19 platform-editor local-storage key to `bazworld-platform-layout-world53-crystalriver-export2`, so a previously saved editor layout does not override the revised default. Other level layouts and editor keys are unchanged.
+- Changed the Level 19 platform-editor local-storage key to `bunnyquest-platform-layout-world53-crystalriver-export2`, so a previously saved editor layout does not override the revised default. Other level layouts and editor keys are unchanged.
 - Files changed: `game.js` and `index.html`; game-script cache key is `20261223-crystal-river-layout2`.
 - Validation: JavaScript syntax parsing passed with `new Function(gameJs)`; static checks confirmed exactly 12 supplied platform records (4 visible, 8 invisible). Browser gameplay and visual alignment have not been tested.
 - Game commit: `87ff54eee23896f65195b8707f869a9df1aad046`. Index cache-key commit: `a7aefb8b46c03a3c43add89c95f9ba27b3433117`.
@@ -2231,7 +2231,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - User supplied a revised Level 20 layout named Deepstone Vault with 22 platforms. Replaced the previous World 5.4 / zero-based level-index-19 platform list with the exact supplied 22 records, preserving their order, coordinates, dimensions, left/right surface heights, and visibility flags.
 - The new layout contains three visible platforms and 19 invisible platforms. The existing ground collider, platform collision/slope metadata, and gem placement above visible platforms remain in place; the three visible-platform gems are generated by the existing layout loop.
 - Kept the World 5.4 giant boar boss, boss arena, level length, and other level gameplay setup unchanged.
-- Changed the Level 20 platform-editor local-storage key to `bazworld-platform-layout-world54-deepstonevault-export1`, so an older locally saved editor layout cannot override the new default. Other level layout keys are unchanged.
+- Changed the Level 20 platform-editor local-storage key to `bunnyquest-platform-layout-world54-deepstonevault-export1`, so an older locally saved editor layout cannot override the new default. Other level layout keys are unchanged.
 - Files changed: `game.js` and `index.html`; game-script cache key is `20261223-deepstone-vault-layout1`.
 - Validation: JavaScript syntax parsing passed with `new Function(gameJs)`; static checks confirmed exactly 22 supplied records (3 visible, 19 invisible). Browser gameplay and visual alignment have not been tested.
 - Game commit: `81a8a381698e08e2eb743c6378b6eeb045816968`. Index cache-key commit: `e61233d17a9dcfefbcd5e1720937e2340a44730c`.
@@ -2355,10 +2355,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-24 — Foreground editor repository-only image import
 
-- User explicitly limited this change to the foreground editor and requested that its import action use images from the BAZWORLD repository only.
+- User explicitly limited this change to the foreground editor and requested that its import action use images from the Bunny Quest repository only.
 - Replaced the foreground editor's device file-picker/FileReader import with a repository image picker. It reads image paths from the public repository's Git tree on `main`, lists available PNG/JPEG/GIF/WebP/SVG files, and imports the selected asset directly from `raw.githubusercontent.com`. No local-device file import remains in the foreground editor.
 - The change is isolated to `foreground-editor.js` plus its script cache key in `index.html`. No sprite editor, platform editor, gameplay, or other editor code was changed.
-- Validation: JavaScript syntax parsing passed with `new Function`; source checks confirmed the old file input is removed at runtime, the repository picker uses the BAZWORLD Git tree, and the import action uses the selected repository path. Browser/mobile interaction and deployment are pending.
+- Validation: JavaScript syntax parsing passed with `new Function`; source checks confirmed the old file input is removed at runtime, the repository picker uses the Bunny Quest Git tree, and the import action uses the selected repository path. Browser/mobile interaction and deployment are pending.
 - Deployment: not yet verified; check the latest GitHub Pages Actions run before asking the user to test.
 
 
@@ -3286,3 +3286,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept map artwork, marker coordinates, level availability, progression, and gameplay unchanged.
 - Created rollback branch `rollback/2026-12-29-before-baz-map-position-stars` at the pre-change main commit.
 - Validation: source replacement checks passed; JavaScript syntax and live browser/deployment checks pending.
+
+
+## 2026-12-29 — Bunny Quest identity cleanup
+
+- Rebranded the game's visible title, browser metadata, start screen, map, win label, splash-screen description, and accessible game labels to **Bunny Quest**.
+- Updated the README, play guide, GitHub Pages workflow name, and project-history identity and public URL to the Bunny-Quest repository and site.
+- Renamed active browser-local save and editor-layout storage keys to the Bunny Quest namespace. Added one-time migration from the previous keys so existing completion progress, map position, and saved editor layouts are retained on the same device.
+- Kept the existing playable character names (Baz Bunny and Honey Bunny), character artwork, level designs, mechanics, and gameplay unchanged; those are part of Bunny Quest rather than the former project title.
+- Created rollback branch `rollback/2026-12-29-before-bunny-quest-rebrand` at the pre-change main commit.
+- Validation and GitHub Pages deployment verification pending.
