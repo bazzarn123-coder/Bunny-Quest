@@ -10,7 +10,7 @@ This file is the persistent handover for future development chats. Read it at th
 
 ## Project identity
 
-- **Project name:** Bunny Quest (always use this spelling; not Bunny Quest).
+- **Project name:** Bunny Quest. Use this spelling consistently.
 - **Repository:** https://github.com/bazzarn123-coder/Bunny-Quest
 - **Default branch:** \`main\`
 - **Genre:** Original 2D side-scrolling platform adventure.
