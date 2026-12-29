@@ -1246,23 +1246,28 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #map-screen #level-grid.overworld-map,
 #game-shell:fullscreen #map-screen #level-grid.overworld-map{padding-top:0;}
 
-/* Keep the map's START LEVEL action visible above the tall scrolling artwork. */
-#map-screen:not(.hidden) .map-panel>#map-close{
+/* The start action sits outside the clipped map panel and stays above the map artwork. */
+#map-screen:not(.hidden)>.map-start-button{
   position:fixed!important;
   left:50%!important;
-  bottom:max(12px,env(safe-area-inset-bottom))!important;
+  bottom:max(14px,env(safe-area-inset-bottom))!important;
   transform:translateX(-50%)!important;
-  z-index:1000!important;
+  z-index:10001!important;
   display:block!important;
   visibility:visible!important;
   opacity:1!important;
   min-width:220px;
-  padding:12px 22px;
+  padding:13px 24px;
   border:2px solid #fff0a8;
   border-radius:10px;
   background:linear-gradient(#fff17b,#f3ad3f);
   color:#58351f;
-  font:900 14px 'DM Mono',monospace;
+  font:900 15px 'DM Mono',monospace;
   box-shadow:0 4px 0 #a85b32,0 7px 16px #0008;
   pointer-events:auto;
+}
+#map-screen:not(.hidden)>.map-start-button:disabled{
+  opacity:1!important;
+  filter:brightness(.9);
+  cursor:wait;
 }
