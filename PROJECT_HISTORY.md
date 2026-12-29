@@ -3272,7 +3272,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Created rollback branch `rollback/2026-12-29-before-new-world-map` at the exact pre-change main commit `b45c4bd8ce15d829fd773c239a6f2dc5a5a1e210`.
 - Set the uploaded `1798513122597.jpg` as the full-width world map, preserving its 352×2816 portrait aspect ratio.
-- Repositioned the 32 interactive level targets to follow the numbered markers in the artwork, from 1.1 at the bottom through 8.4 at the top.
+- Repositioned the 32 interactive level targets and completion stars to follow the numbered markers in the artwork, from 1.1 at the bottom through 8.4 at the top.
+- Updated the map-coordinate editor to the new tall coordinate space and isolated its old saved coordinates under a new storage key, so previous map positions cannot misalign the new artwork.
 - Changed the map viewport to scroll vertically and automatically focus the current/next level as progression moves upward. Existing completion, unlock, level-selection, and character-choice logic is retained.
 - No gameplay levels, platforms, enemies, or bunny abilities were changed.
 - Validation and GitHub Pages deployment verification pending.
