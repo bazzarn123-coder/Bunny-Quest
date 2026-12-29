@@ -3277,3 +3277,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the map viewport to scroll vertically and automatically focus the current/next level as progression moves upward. Existing completion, unlock, level-selection, and character-choice logic is retained.
 - No gameplay levels, platforms, enemies, or bunny abilities were changed.
 - Validation and GitHub Pages deployment verification pending.
+
+
+## 2026-12-29 — Reposition and enlarge map Baz; restore completion stars
+- Shifted Baz's map position 150 px left and a further 150 px up, keeping the same offset during each slide between level markers.
+- Doubled the map sprite's displayed width (and proportional height), with matching phone sizing.
+- Restored a visible gold completion star at each completed level's actual marker coordinate; incomplete levels receive no star.
+- Kept map artwork, marker coordinates, level availability, progression, and gameplay unchanged.
+- Created rollback branch `rollback/2026-12-29-before-baz-map-position-stars` at the pre-change main commit.
+- Validation: source replacement checks passed; JavaScript syntax and live browser/deployment checks pending.
