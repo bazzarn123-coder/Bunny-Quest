@@ -1272,3 +1272,25 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   #character-select .bunny-portrait{width:92px;height:130px;}
   #character-select .bunny-choice strong{font-size:12px;}
 }
+
+
+/* Tighten the character pairing, reduce portraits by about 30%, and make ability descriptions easier to read. */
+#character-select .bunny-choice-grid{gap:8px;margin:10px auto 8px;max-width:570px;}
+#character-select .bunny-choice{padding:6px 5px 10px;gap:6px;}
+#character-select .bunny-portrait{width:111px;height:156px;}
+#character-select .bunny-choice small{font-size:11px;padding:4px 9px;}
+#character-select .bunny-choice>span:last-child{max-width:260px;font-size:14px;line-height:1.4;}
+@media(max-width:520px){
+  #character-select .bunny-choice-grid{gap:4px;margin:7px auto 6px;}
+  #character-select .bunny-choice{padding:5px 2px 8px;gap:5px;}
+  #character-select .bunny-portrait{width:79px;height:111px;}
+  #character-select .bunny-choice strong{font-size:13px;}
+  #character-select .bunny-choice small{font-size:10px;padding:3px 7px;}
+  #character-select .bunny-choice>span:last-child{font-size:12px;line-height:1.35;}
+}
+@media (hover:none) and (max-width:950px) and (orientation:landscape){
+  #character-select .bunny-choice-grid{gap:5px;margin:5px auto;}
+  #character-select .bunny-portrait{width:64px;height:90px;}
+  #character-select .bunny-choice>span:last-child{font-size:11px;line-height:1.3;}
+  #character-select .bunny-choice small{font-size:9px;}
+}
