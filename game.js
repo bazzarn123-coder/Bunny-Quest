@@ -3724,6 +3724,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'%)';
   walkerPositionIndex=index;
  };
+ const centerMapOnWalker=()=>{
+  const mapRect=grid.getBoundingClientRect(),bazRect=walker.getBoundingClientRect();
+  const delta=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
+  grid.scrollTop+=delta;
+ };
+ grid.addEventListener('scroll',()=>{
+  if(!walkerMoving)requestAnimationFrame(centerMapOnWalker);
+ },{passive:true});
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
   startButton.textContent=levelLabel(selectedLevel);
@@ -3767,7 +3775,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      const onTransitionEnd=event=>{if(event.target!==walker||(event.propertyName!=='left'&&event.propertyName!=='top'))return;transitionEndFired=true;window.__bazMapDiag.record({kind:'transitionend',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,propertyName:event.propertyName,transitionEndFired:true,committedCurrentNode:walkerPositionIndex});};
      walker.addEventListener('transitionend',onTransitionEnd);
      await new Promise(resolve=>{
-      const timerId=window.setTimeout(()=>{__mapDiag.activeTimerId=null;window.__bazMapDiag.record({kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},duration+100);
+      let followActive=true;
+      const followWalker=()=>{
+       if(!followActive)return;
+       centerMapOnWalker();
+       requestAnimationFrame(followWalker);
+      };
+      followWalker();
+      const timerId=window.setTimeout(()=>{followActive=false;__mapDiag.activeTimerId=null;centerMapOnWalker();window.__bazMapDiag.record({kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},duration+100);
       __mapDiag.activeTimerId=timerId;
      });
      walker.removeEventListener('transitionend',onTransitionEnd);
@@ -3827,6 +3842,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  }
  grid.appendChild(scene);
  setWalkerPosition(startIndex);scene.appendChild(walker);
+ requestAnimationFrame(centerMapOnWalker);
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  updateStartButton();
