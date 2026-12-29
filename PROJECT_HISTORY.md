@@ -3257,3 +3257,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the character names, abilities, selection logic, sprites, and gameplay unchanged.
 - Created rollback branch `rollback/2026-12-29-before-playful-character-select` at `8638c728e573f121d1ad58f4229477ff79e249b3`.
 - GitHub Pages deployment check pending.
+
+
+## 2026-12-29 — Bring bunny choices closer and clarify their abilities
+
+- Reduced both character portraits by approximately 30% from the previous character-first layout.
+- Narrowed the gap between the two choices so they read as a closer pair, while keeping each full choice area tappable.
+- Increased the ability-description text beneath each bunny for readability, with phone and landscape sizing.
+- Kept the character art, names, abilities, selection logic, and gameplay unchanged.
+- Created rollback branch `rollback/2026-12-29-before-character-spacing-tweak` at `719656bd4a61be89bfcf09adb431ac6769f96215`.
