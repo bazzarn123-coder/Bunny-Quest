@@ -1288,4 +1288,4 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 
 /* Raise Baz 20px on the overworld so his position matches the completion star. */
-.map-baz-walker{transform:translate(-50%,calc(-182% - 20px));}
+.map-baz-walker{transform:translate(-50%,calc(-82% - 20px));}
