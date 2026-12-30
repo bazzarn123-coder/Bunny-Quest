@@ -3844,8 +3844,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  updateStartButton();
- const mapFocusIndex=advanceOnClose?targetLevel:startIndex;
- requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=markerPoints[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.5+walker.getBoundingClientRect().height/2));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
+ requestAnimationFrame(()=>{centerMapOnWalker();if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BUNNY QUEST MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
