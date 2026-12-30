@@ -3840,7 +3840,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  }
  grid.appendChild(scene);
  setWalkerPosition(startIndex);scene.appendChild(walker);
- requestAnimationFrame(centerMapOnWalker);
+ requestAnimationFrame(()=>{centerMapOnWalker();requestAnimationFrame(centerMapOnWalker);window.setTimeout(centerMapOnWalker,120);window.setTimeout(centerMapOnWalker,300);});
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  updateStartButton();
