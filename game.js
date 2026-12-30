@@ -3725,13 +3725,9 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   walkerPositionIndex=index;
  };
  const centerMapOnWalker=()=>{
-  const halfView=grid.clientHeight/2;
-  const edgeSpace=Math.max(halfView,walker.offsetHeight);
-  grid.style.paddingTop=edgeSpace+'px';
-  grid.style.paddingBottom=edgeSpace+'px';
-  const walkerCenter=scene.offsetTop+walker.offsetTop+walker.offsetHeight/2;
-  const maxScroll=Math.max(0,grid.scrollHeight-grid.clientHeight);
-  grid.scrollTop=Math.max(0,Math.min(maxScroll,walkerCenter-halfView));
+  const mapRect=grid.getBoundingClientRect(),bazRect=walker.getBoundingClientRect();
+  const delta=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
+  grid.scrollTop+=delta;
  };
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
@@ -3849,7 +3845,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  window.dispatchEvent(new CustomEvent('bazworld-map-rendered',{detail:{scene}}));
  updateStartButton();
  const mapFocusIndex=advanceOnClose?targetLevel:startIndex;
- requestAnimationFrame(()=>{centerMapOnWalker();if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
+ requestAnimationFrame(()=>{const mapHeight=scene.getBoundingClientRect().height,focusY=markerPoints[mapFocusIndex][1]/9544*mapHeight;grid.scrollTop=Math.max(0,Math.min(grid.scrollHeight-grid.clientHeight,focusY-grid.clientHeight*.85+walker.getBoundingClientRect().height));if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}});
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BUNNY QUEST MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
