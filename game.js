@@ -3729,8 +3729,10 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  };
  const centerMapOnWalker=()=>{
   const mapRect=grid.getBoundingClientRect(),bazRect=walker.getBoundingClientRect();
-  const delta=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
-  grid.scrollTop+=delta;
+  const deltaX=bazRect.left+bazRect.width/2-(mapRect.left+grid.clientWidth/2);
+  const deltaY=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
+  grid.scrollLeft+=deltaX;
+  grid.scrollTop+=deltaY;
  };
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
