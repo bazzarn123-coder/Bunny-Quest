@@ -2472,6 +2472,7 @@ function drawWorld6Balloon(){
 }
 function registerWorld64BirdHit(){if(level!==23)return;world64BirdsHit=Math.min(10,world64BirdsHit+1);if(world64BirdCounterEl)world64BirdCounterEl.textContent='BIRDS LEFT · '+(10-world64BirdsHit);message.textContent='BIRDS HIT · '+world64BirdsHit+'/10';}
 function resetWorld64ToTop(){player.x=70;player.y=-12360-player.h;player.vx=0;player.vy=0;player.onGround=true;player.ducking=false;player.h=44;jumpBuffer=0;camera=0;cameraY=-12600;world64Splash=null;invuln=.9;message.textContent='HIT 10 BIRDS BEFORE THE WATER · '+world64BirdsHit+'/10 — BACK TO THE TOP!';}
+function beginWorld64Splash(){if(level!==23||world64Splash)return;world64Splash={x:player.x+player.w/2,y:cameraY+400,age:0};player.vx=0;player.vy=0;player.onGround=false;saveCompletedLevel(level);playWorld64SplashSound();message.textContent='LEVEL 6.4 COMPLETE!';}
 function drawWorld64Water(){
  if(level!==23)return;
  const y=400,w=VIEW_W,h=160;
@@ -2724,6 +2725,7 @@ function hurtByCrow(){hurt();}
 function hurt(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');player.ducking=false;player.h=44;const lostFirepower=hasFirepower,lostDoubleJump=!lostFirepower&&hasDoubleJump&&activeBunny!=='honey';if(lostFirepower||lostDoubleJump){if(lostFirepower){hasFirepower=false;bullets.length=0;}else{hasDoubleJump=false;doubleJumpAvailable=false;}if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}if(level===21){player.vy=-260;player.onGround=false;invuln=1.6;message.textContent=lostFirepower?'Firepower lost. No heart lost.':'Double jump lost. No heart lost.';return;}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':lostFirepower?'Firepower lost. No heart lost.':'Double jump lost. No heart lost.';return}if(loseHeart('Three hearts lost.'))return;if(level===21){player.vy=-260;player.onGround=false;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.';return;}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
  syncBackgroundMusic();
+ if(level===23&&world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72){world64Splash=null;startLevel(24);}return;}
  if(world4FinaleIntroOpen||world13IntroOpen||world33IntroOpen||world53IntroOpen||world23IntroOpen||world73IntroOpen||world82IntroOpen)return;
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w){if(level<31){won=false;showMap(Math.floor((level+1)/4),true);}else startLevel(0);}return}if(!running||dead)return;const lisaConversationActive=(level===0||level===28)&&lisaScene.count>0&&lisaScene.mode!=='gone';if(!lisaConversationActive){levelTimeRemaining=Math.max(0,levelTimeRemaining-dt);updateLevelTimerDisplay();if(levelTimeRemaining<=0){loseLife('TIME UP!');return;}}elapsed+=dt;updateWorld7DecorFish(dt);if(level===26){for(const vent of world73BubbleVents){if(vent.taken)continue;vent.bubbleY-=82*dt;if(vent.bubbleY< -32)vent.bubbleY=H-31;const dx=player.x+player.w/2-vent.x,dy=player.y+player.h/2-vent.bubbleY;if(dx*dx+dy*dy<47*47){vent.taken=true;score++;const heartRestored=awardCoinHeart({value:1});playGameSound('coin');const collected=world73BubbleVents.filter(v=>v.taken).length;scoreEl.textContent=score+' / '+(gems.reduce((total,coin)=>total+(coin.value||1),0)+10);message.textContent='BUBBLE COLLECTED! '+collected+'/10';if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';}}}updateLisaInteraction(dt);updateWorld8Squirrels(dt);if(level===30&&bazInsideInvisibleBoundary()){running=false;won=false;saveCompletedLevel(level);message.textContent='WORLD 8.3 COMPLETE — RETURNING TO THE WORLD MAP.';showMap(7,true);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
  if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
@@ -2804,7 +2806,7 @@ function update(dt){
   }
   // World 3 onward has a continuous flat floor: keep its physics body snapped
   // to that floor so the jump-ready state cannot be lost between frames.
-  if(level===23&&player.vy>=0&&player.y+player.h>=400){if(world64BirdsHit>=10){world64Splash=null;saveCompletedLevel(level);playGameSound('finish');won=true;player.vx=420;player.face=1;message.textContent='Level complete!';}else{resetWorld64ToTop();}}
+  if(level===23&&player.vy>=0&&player.y+player.h>=cameraY+400){if(world64BirdsHit>=10){beginWorld64Splash();}else{resetWorld64ToTop();}}
   if((level>=8&&level<=19||level===31&&ratFloorDropBoss)&&player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.onGround=true;}
   // If BAZ returns to the ground without double jump, ensure one pickup is available.
   
@@ -3339,7 +3341,7 @@ function update(dt){
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===23&&player.y+player.h>=cameraY+400){
   if(world64BirdsHit<10){resetWorld64ToTop();return;}
-  world64Splash=null;won=true;saveCompletedLevel(level);playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';return;
+  beginWorld64Splash();return;
  }
  if(level===20&&player.y>cameraY+H+80){
   loseLife('Baz fell off the cloud route.');
