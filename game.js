@@ -3720,7 +3720,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const markerPoints=[[68,291],[132,263],[177,327],[242,291],[322,291],[386,263],[431,327],[495,291],[571,291],[635,263],[678,327],[742,291],[816,291],[880,327],[925,263],[989,291],[1062,291],[1126,263],[1172,327],[1235,291],[1309,291],[1374,263],[1419,327],[1483,291],[1557,291],[1621,263],[1666,327],[1730,291],[1805,291],[1868,263],[1914,327],[1977,291]]; // Level marker centres aligned to the 2048×448 world map 2 artwork.
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
- const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
+ const startIndex=targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
   walker.style.left='calc('+(markerPoints[index][0]/2048*100)+'%)';
