@@ -1300,5 +1300,5 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-ready-ring{position:absolute;z-index:7;width:clamp(34px,4.2vw,48px);height:clamp(34px,4.2vw,48px);transform:translate(-50%,-50%);border:3px solid #f5e7a3;border-radius:50%;box-shadow:0 0 0 2px #594b28,0 0 10px #ffe78a;pointer-events:none;}
 
 /* Reduce Baz on the world map to one-third of his previous displayed size. */
-.map-baz-walker{width:clamp(22.4px,3.7333%,42.9333px);height:auto;aspect-ratio:1407 / 1992;}
-@media(max-width:700px){.map-baz-walker{width:clamp(19.6px,4.2%,36.4px);height:auto;aspect-ratio:1407 / 1992;}}
+.map-baz-walker{width:clamp(25.76px,4.2933%,49.373px);height:auto;aspect-ratio:1407 / 1992;}
+@media(max-width:700px){.map-baz-walker{width:clamp(22.54px,4.83%,41.86px);height:auto;aspect-ratio:1407 / 1992;}}
