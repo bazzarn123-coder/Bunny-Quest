@@ -3805,7 +3805,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
  markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed');star.style.left=(point[0]/2048*100)+'%';star.style.top=(point[1]/448*100)+'%';scene.appendChild(star);});
- const readyRing=document.createElement('span');readyRing.className='map-ready-ring';readyRing.setAttribute('aria-label','Current level');readyRing.style.left=(markerPoints[targetLevel][0]/2048*100)+'%';readyRing.style.top=(markerPoints[targetLevel][1]/448*100)+'%';scene.appendChild(readyRing);
+
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
   const rect=scene.getBoundingClientRect();
