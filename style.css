@@ -834,7 +834,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media(max-width:700px){.map-panel{width:98vw;padding:6px 4px}.map-panel>p{font-size:9px}#level-grid.overworld-map{max-height:calc(100vh - 145px)}.map-grand-scene{width:1100px;min-width:1100px}.map-town h3{font-size:10px}.map-town .map-level-block{min-height:19%;}.map-town .map-level-block strong{font-size:9px}.map-town .map-level-block span{font-size:6px}.map-town .map-level-block small{font-size:5px}.map-baz-walker{width:38px;height:44px;}}
 
 /* Uploaded illustrated overworld: interactive hit areas align with its printed level markers. */
-.map-grand-scene{width:min(1500px,96vw);min-width:1100px;aspect-ratio:1193/526;background:#6eb6d9 url('./world%20map.jpg') center/100% 100% no-repeat;border:5px solid #f7e5a7;border-radius:18px;box-shadow:0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
+.map-grand-scene{width:min(1500px,96vw);min-width:1100px;aspect-ratio:1193/9544;background:#6eb6d9 url('./world%20map.jpg') center/100% 100% no-repeat;border:5px solid #f7e5a7;border-radius:18px;box-shadow:0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
 .map-grand-scene::before,.map-grand-scene::after{display:none;}
 .map-grand-route{display:none;}
 .map-level-marker,.map-level-marker.completed,.map-level-marker.current{opacity:0!important;visibility:visible!important;border:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;}
