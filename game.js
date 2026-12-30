@@ -3717,14 +3717,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  mapScreen.classList.remove('hidden');
  const grid=document.querySelector('#level-grid');grid.innerHTML='';grid.classList.add('overworld-map');
  const scene=document.createElement('div');scene.className='map-grand-scene';
- const markerPoints=[[608.9270985031128,9302.914598503114],[842.0591970062256,9123.964826049805],[331.5545985031128,8891.82666856289],[754.0754470062255,8692.496739225388],[440.9129470062256,8182.4887499999995],[829.6321440124512,7964.269174251556],[361.8766742515564,7738.0962500000005],[741.6483485031129,7542.245424251557],[403.1345985031128,7044.665250301361],[625.8279470062256,6961.155500602723],[813.7254470062255,6754.368849105836],[727.2329470062256,6332.345070662499],[427.98875000000004,5850.670848503113],[841.5621440124512,5558.883163175583],[366.3504242515564,5357.564174251556],[701.8816970062255,5164.1987500000005],[616.8804470062255,4564.219288024902],[829.6321440124512,4376.321788024902],[365.35625000000005,4177.985538024903],[740.1570985031128,3989.0938751506806],[420.53249999999997,3452.243886528015],[769.49,3197.24],[349.9466742515564,2975.0438865280153],[742.6425,2712.086668562889],[834.6029470062256,2197.108462276459],[669.0741970062256,1892.3963865280152],[362.8708485031128,1764.6459565877913],[675.24,1574.76],[423.52,1154.82],[843.45,983.03],[410.39,763.52],[736.08,591.73]]; // User-aligned level positions in the 1193×9544 map coordinate space. for the 352×2816 map, using a 1193×9544 coordinate space.
+ const markerPoints=[[68,291],[132,263],[177,327],[242,291],[322,291],[386,263],[431,327],[495,291],[571,291],[635,263],[678,327],[742,291],[816,291],[880,327],[925,263],[989,291],[1062,291],[1126,263],[1172,327],[1235,291],[1309,291],[1374,263],[1419,327],[1483,291],[1557,291],[1621,263],[1666,327],[1730,291],[1805,291],[1868,263],[1914,327],[1977,291]]; // Level marker centres aligned to the 2048×448 world map 2 artwork.
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
  const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
-  walker.style.left='calc('+(markerPoints[index][0]/1193*100)+'%)';
-  walker.style.top='calc('+(markerPoints[index][1]/9544*100)+'%)';
+  walker.style.left='calc('+(markerPoints[index][0]/2048*100)+'%)';
+  walker.style.top='calc('+(markerPoints[index][1]/448*100)+'%)';
   walkerPositionIndex=index;
  };
  const centerMapOnWalker=()=>{
@@ -3761,7 +3761,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
-     const nextLeft='calc('+(to[0]/1193*100)+'%)',nextTop='calc('+(to[1]/9544*100)+'%)';
+     const nextLeft='calc('+(to[0]/2048*100)+'%)',nextTop='calc('+(to[1]/448*100)+'%)';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
@@ -3802,20 +3802,20 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  };
  scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
- markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed');star.style.left=(point[0]/1193*100)+'%';star.style.top=(point[1]/9544*100)+'%';scene.appendChild(star);});
- const readyRing=document.createElement('span');readyRing.className='map-ready-ring';readyRing.setAttribute('aria-label','Current level');readyRing.style.left=(markerPoints[targetLevel][0]/1193*100)+'%';readyRing.style.top=(markerPoints[targetLevel][1]/9544*100)+'%';scene.appendChild(readyRing);
+ markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed');star.style.left=(point[0]/2048*100)+'%';star.style.top=(point[1]/448*100)+'%';scene.appendChild(star);});
+ const readyRing=document.createElement('span');readyRing.className='map-ready-ring';readyRing.setAttribute('aria-label','Current level');readyRing.style.left=(markerPoints[targetLevel][0]/2048*100)+'%';readyRing.style.top=(markerPoints[targetLevel][1]/448*100)+'%';scene.appendChild(readyRing);
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
   const rect=scene.getBoundingClientRect();
   if(!rect.width||!rect.height)return;
-  const x=(event.clientX-rect.left)/rect.width*1193;
-  const y=(event.clientY-rect.top)/rect.height*9544;
+  const x=(event.clientX-rect.left)/rect.width*2048;
+  const y=(event.clientY-rect.top)/rect.height*448;
   let nearest=-1,nearestScore=Infinity;
   const points=scene.__bazMapCoordinates||markerPoints;
   points.forEach((point,index)=>{
    if(!scene.__levelAvailability[index])return;
-   const dx=(x-point[0])/(1193*0.043);
-   const dy=(y-point[1])/(9544*0.0045);
+   const dx=(x-point[0])/(2048*0.025);
+   const dy=(y-point[1])/(448*0.045);
    const score=dx*dx+dy*dy;
    if(score<=1&&score<nearestScore){nearest=index;nearestScore=score;}
   });
@@ -3837,8 +3837,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   windmillFlag.setAttribute('role','img');
   windmillFlag.setAttribute('aria-label','World 8 completed flag raised on the windmill');
   windmillFlag.innerHTML='<span class="map-windmill-flag-pole"></span><span class="map-windmill-flag-cloth"></span>';
-  windmillFlag.style.left=(markerPoints[31][0]/1193*100)+'%';
-  windmillFlag.style.top=(markerPoints[31][1]/9544*100)+'%';
+  windmillFlag.style.left=(markerPoints[31][0]/2048*100)+'%';
+  windmillFlag.style.top=(markerPoints[31][1]/448*100)+'%';
   scene.appendChild(windmillFlag);
  }
  grid.appendChild(scene);

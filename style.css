@@ -834,7 +834,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media(max-width:700px){.map-panel{width:98vw;padding:6px 4px}.map-panel>p{font-size:9px}#level-grid.overworld-map{max-height:calc(100vh - 145px)}.map-grand-scene{width:1100px;min-width:1100px}.map-town h3{font-size:10px}.map-town .map-level-block{min-height:19%;}.map-town .map-level-block strong{font-size:9px}.map-town .map-level-block span{font-size:6px}.map-town .map-level-block small{font-size:5px}.map-baz-walker{width:38px;height:44px;}}
 
 /* Uploaded illustrated overworld: interactive hit areas align with its printed level markers. */
-.map-grand-scene{width:min(1500px,96vw);min-width:1100px;aspect-ratio:1193/9544;background:#6eb6d9 url('./world%20map.jpg') center/100% 100% no-repeat;border:5px solid #f7e5a7;border-radius:18px;box-shadow:0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
+.map-grand-scene{width:min(1500px,96vw);min-width:1100px;aspect-ratio:2048/448;background:#6eb6d9 url('./world%20map%202.jpg') center/100% 100% no-repeat;border:5px solid #f7e5a7;border-radius:18px;box-shadow:0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
 .map-grand-scene::before,.map-grand-scene::after{display:none;}
 .map-grand-route{display:none;}
 .map-level-marker,.map-level-marker.completed,.map-level-marker.current{opacity:0!important;visibility:visible!important;border:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;}
@@ -846,7 +846,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 .map-baz-walker{z-index:5;width:clamp(76px,7.2vw,104px);height:clamp(38px,3.6vw,52px);background-image:url('./baz%20map.png?v=20261224-map-walk');background-size:400% 800%;background-position:0 0;animation:map-baz-walk-frames .52s steps(4,end) infinite;}
 @keyframes map-current-pulse{50%{box-shadow:0 0 0 6px #fff7,0 0 22px #ff9d24;}}
-@media(max-width:700px){.map-grand-scene{width:1100px;min-width:1100px;}.map-level-marker{min-width:35px;min-height:30px;}.map-baz-walker{width:84px;height:42px;}}
+@media(max-width:700px){.map-grand-scene{width:100%;min-width:0;}.map-level-marker{min-width:35px;min-height:30px;}.map-baz-walker{width:84px;height:42px;}}
 
 /* Legacy level editors are retired; retain their hidden markup only for safe
    compatibility with the existing game initialisation code. */
@@ -1219,22 +1219,22 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   #character-select .bunny-choice small{font-size:9px;}
 }
 
-/* Continuous full-width illustrated map: preserve the uploaded portrait proportions and scroll vertically. */
+/* Full-width world map 2: show all eight worlds in one horizontal view. */
 #game-shell.phone-fullscreen #map-screen .map-panel,
 #game-shell:fullscreen #map-screen .map-panel{overflow:hidden;}
 #game-shell.phone-fullscreen #level-grid.overworld-map,
 #game-shell:fullscreen #level-grid.overworld-map{
   position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;
-  padding:50vh 0;box-sizing:border-box;
-  display:block;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+  padding:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain;
+  touch-action:manipulation;
 }
 #game-shell.phone-fullscreen .map-grand-scene,
 #game-shell:fullscreen .map-grand-scene{
   position:relative;inset:auto;display:block;width:100%;max-width:none;min-width:0;
-  height:auto;aspect-ratio:1/8;margin:0;border:0;border-radius:0;overflow:hidden;
-  background-image:url('./1798513122597.jpg?v=20261229-world-map1');
-  background-position:center top;background-repeat:no-repeat;background-size:100% 100%;
+  height:auto;aspect-ratio:2048/448;width:100%;margin:0;border:0;border-radius:0;overflow:hidden;
+  background-image:url('./world%20map%202.jpg');
+  background-position:center;background-repeat:no-repeat;background-size:100% 100%;
   box-shadow:none;
 }
 #game-shell.phone-fullscreen .map-grand-scene::before,
