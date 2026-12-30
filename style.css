@@ -1219,29 +1219,41 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   #character-select .bunny-choice small{font-size:9px;}
 }
 
-/* Full-width world map 2: show all eight worlds in one horizontal view. */
+/* Full-screen World Map 2: preserve its 2048:448 ratio and scroll horizontally with Baz. */
 #game-shell.phone-fullscreen #map-screen .map-panel,
-#game-shell:fullscreen #map-screen .map-panel{overflow:hidden;}
+#game-shell:fullscreen #map-screen .map-panel{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;box-sizing:border-box;overflow:hidden;border:0;border-radius:0;
+  background:transparent;box-shadow:none;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel>.eyebrow,
+#game-shell.phone-fullscreen #map-screen .map-panel>h2,
+#game-shell.phone-fullscreen #map-screen .map-panel>p,
+#game-shell.phone-fullscreen #map-screen .map-controller-row,
+#game-shell:fullscreen #map-screen .map-panel>.eyebrow,
+#game-shell:fullscreen #map-screen .map-panel>h2,
+#game-shell:fullscreen #map-screen .map-panel>p,
+#game-shell:fullscreen #map-screen .map-controller-row{display:none!important;}
 #game-shell.phone-fullscreen #level-grid.overworld-map,
 #game-shell:fullscreen #level-grid.overworld-map{
   position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;
-  padding:0;box-sizing:border-box;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain;
-  touch-action:manipulation;
+  padding:0;box-sizing:border-box;display:flex;align-items:stretch;justify-content:flex-start;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;
+  scrollbar-width:none;
 }
+#game-shell.phone-fullscreen #level-grid.overworld-map::-webkit-scrollbar,
+#game-shell:fullscreen #level-grid.overworld-map::-webkit-scrollbar{display:none;}
 #game-shell.phone-fullscreen .map-grand-scene,
 #game-shell:fullscreen .map-grand-scene{
-  position:relative;inset:auto;display:block;width:100%;max-width:none;min-width:0;
-  height:auto;aspect-ratio:2048/448;width:100%;margin:0;border:0;border-radius:0;overflow:hidden;
-  background-image:url('./world%20map%202.jpg');
-  background-position:center;background-repeat:no-repeat;background-size:100% 100%;
-  box-shadow:none;
+  position:relative;display:block;flex:0 0 auto;width:auto;min-width:0;max-width:none;
+  height:100%;aspect-ratio:2048/448;margin:0;border:0;border-radius:0;overflow:hidden;
+  background-image:url('./world%20map%202.jpg');background-position:center;
+  background-repeat:no-repeat;background-size:100% 100%;box-shadow:none;
 }
 #game-shell.phone-fullscreen .map-grand-scene::before,
 #game-shell.phone-fullscreen .map-grand-scene::after,
 #game-shell:fullscreen .map-grand-scene::before,
 #game-shell:fullscreen .map-grand-scene::after{display:none;}
-
 
 /* Startup splash must remain above the game canvas after the rotate prompt clears. */
 #splash-screen{
