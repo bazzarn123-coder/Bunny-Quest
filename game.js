@@ -40,7 +40,7 @@ function firstIncompleteWorld(){for(let wi=0;wi<worlds.length;wi++){if(![0,1,2,3
 function firstIncompleteLevelInWorld(wi){for(let si=0;si<4;si++)if(!completedLevels.has(wi*4+si))return wi*4+si;return wi*4+3;}
 mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT)mapLocation=savedLocation;}catch(e){}
-function saveCompletedLevel(index){completedLevels.add(index);mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(mapLocation));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
+function saveCompletedLevel(index){completedLevels.add(index);mapWorld=firstIncompleteWorld();try{const faces=JSON.parse(localStorage.getItem('BAZ_LEVEL_COMPLETION_FACES')||'{}');faces[index]=activeBunny==='honey'?'honey':'baz';localStorage.setItem('BAZ_LEVEL_COMPLETION_FACES',JSON.stringify(faces));localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(mapLocation));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
 const WORLD8_ENDING_GIF_URL='end.gif?v=20261227-ending-gif1';
 const WORLD8_ENDING_GIF_DURATION=9550;
 let world8EndingGifPreload=null;
@@ -3731,10 +3731,11 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  };
  const centerMapOnWalker=()=>{
   const mapRect=grid.getBoundingClientRect(),bazRect=walker.getBoundingClientRect();
-  const deltaX=bazRect.left+bazRect.width/2-(mapRect.left+grid.clientWidth/2);
-  const deltaY=bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
-  grid.scrollLeft+=deltaX;
-  grid.scrollTop+=deltaY;
+  if(!mapRect.width||!mapRect.height||!bazRect.width||!bazRect.height)return;
+  const wantedLeft=grid.scrollLeft+bazRect.left+bazRect.width/2-(mapRect.left+grid.clientWidth/2);
+  const wantedTop=grid.scrollTop+bazRect.top+bazRect.height/2-(mapRect.top+grid.clientHeight/2);
+  grid.scrollLeft=Math.max(0,Math.min(wantedLeft,grid.scrollWidth-grid.clientWidth));
+  grid.scrollTop=Math.max(0,Math.min(wantedTop,grid.scrollHeight-grid.clientHeight));
  };
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
@@ -3806,7 +3807,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  };
  scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
- markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed');star.style.left=(point[0]/2048*100)+'%';star.style.top=(point[1]/448*100)+'%';scene.appendChild(star);});
+ let completionFaces={};try{completionFaces=JSON.parse(localStorage.getItem('BAZ_LEVEL_COMPLETION_FACES')||'{}')||{};}catch(e){}markerPoints.forEach((point,index)=>{if(!completedLevels.has(index))return;const face=document.createElement('span');const character=completionFaces[index]==='honey'?'honey':'baz';face.className='map-completion-face '+(character==='honey'?'honey':'baz');face.setAttribute('role','img');face.setAttribute('aria-label','Level '+(Math.floor(index/4)+1)+'.'+(index%4+1)+' completed by '+(character==='honey'?'Honey Bunny':'Baz'));face.style.left=(point[0]/2048*100)+'%';face.style.top=(point[1]/448*100)+'%';scene.appendChild(face);});
 
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
