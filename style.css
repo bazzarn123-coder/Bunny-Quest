@@ -1309,9 +1309,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-drifting-cloud::before,.map-drifting-cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;}
 .map-drifting-cloud::before{left:8%;top:35%;width:58%;height:48%;box-shadow:25px -13px 0 4px #fff,50px 0 0 0 #fff;}
 .map-drifting-cloud::after{left:20%;top:59%;width:62%;height:24%;border-radius:45%;background:#f7fdff;}
-.map-cloud-0{animation:map-cloud-drift-a 58s linear infinite alternate;}
-.map-cloud-1{animation:map-cloud-drift-b 66s linear infinite alternate;}
-.map-cloud-2{animation:map-cloud-drift-c 62s linear infinite alternate;}
+.map-cloud-0{animation:map-cloud-drift-a 29s linear infinite alternate;}
+.map-cloud-1{animation:map-cloud-drift-b 33s linear infinite alternate;}
+.map-cloud-2{animation:map-cloud-drift-c 31s linear infinite alternate;}
 @keyframes map-cloud-drift-a{from{translate:-150px 0}to{translate:150px 3px}}
 @keyframes map-cloud-drift-b{from{translate:150px 1px}to{translate:-150px -3px}}
 @keyframes map-cloud-drift-c{from{translate:-135px 0}to{translate:135px 2px}}
