@@ -1852,6 +1852,26 @@ function addFrostIcePlatforms(stage,len){
 function drawPlatforms(){
  // World 8.4 alone uses invisible collision platforms; its background contains the finished walkway artwork.
  if(level===31)return;
+ // Draw only the new high bonus shelves visibly in levels that use
+ // separate sprite collections for their normal platforms. Existing
+ // editor-hidden platforms are not modified.
+ if([5,9,13].includes(level)){
+  const theme=level>>2,base=world.soil,top=world.ground;
+  platforms.forEach(ref=>{
+   const [x,y,w,h]=ref;
+   if(y!==150||w!==240||h!==18)return;
+   const sx=x-camera;if(sx+w< -20||sx>W+20)return;
+   rounded(sx,y,w,h,theme===7?1:4,base);
+   if(theme===1||theme===2){
+    rect(sx+2,y+10,w-4,h-10,'#a97843');
+    for(let k=8;k<w-12;k+=42)rect(sx+k,y+12,30,3,'#e4bd79');
+   }else if(theme===0||theme===3){
+    rect(sx+2,y+10,w-4,h-10,base);
+   }
+   rounded(sx-3,y-8,w+6,17,theme===7?1:4,top);
+   rect(sx+3,y-5,w-6,5,theme===1?'#e9c27c':theme===2?'#f0d091':theme===4?'#9af5e8':theme===6?'#ffc17a':'#b7ed83');
+  });
+ }
  // World 4 woodland ledges are painted as moss-covered timber shelves.
  if(level>=12&&level<=15){
   world4Platforms.forEach(p=>{
