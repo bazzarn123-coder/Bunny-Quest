@@ -2698,7 +2698,7 @@ function drawDebugHitboxes(){
   else rect(player.x,player.y-39,player.w,player.h,'#39e6ff');
   if(level===20)for(const c of world61CrowBridges)if(c.alive)rect(c.x-c.w/2,c.surfaceY-2,c.w,4,'#39e6ff');
   for(const e of enemies){
-   if(!e.alive||e.defeated||e.type==='w5Crow')continue;
+   if(!e.alive||e.defeated)continue;
    const x=e.x,y=e.y;
    if(e.type==='world7CrabBoss'){
     const frame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0];
