@@ -1997,32 +1997,49 @@ function drawPlatforms(){
  if(theme===1){for(let k=20;k<w-10;k+=48){rect(sx+k,y-12,6,5,'#e5c27b')}}
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
-}function drawRabbitHoles(){
- const placements=level===6?[[.25,rabbitHoleSnowSprite],[.70,rabbitHoleSnowSprite]]:([2,18,31].includes(level)?[[.25,rabbitHoleSprite],[.70,rabbitHoleSprite]]:[]);
- if(!placements.length)return;
+}function rabbitHoleLocations(){
+ const fractions=level===6?[.25,.70]:([2,18,31].includes(level)?[.25,.70]:[]);
  const floorY=level===6?FROST_GROUND:GROUND;
- placements.forEach(([fraction,sprite],i)=>{
-  if(!sprite.complete||!sprite.naturalWidth)return;
+ return fractions.map((fraction,index)=>{
+  const halfWidth=index===0?52:56,preferred=levels[level].length*fraction;
+  const blocked=x=>platforms.slice(1).some(p=>p[1]<floorY&&x+halfWidth>p[0]-8&&x-halfWidth<p[0]+p[2]+8);
+  let x=preferred;
+  if(blocked(x)){
+   for(let distance=48;distance<Math.min(1800,levels[level].length/2);distance+=48){
+    const candidates=[preferred-distance,preferred+distance].filter(v=>v>halfWidth+20&&v<levels[level].length-halfWidth-20&&!blocked(v));
+    if(candidates.length){x=candidates[0];break;}
+   }
+  }
+  return {x,fraction:x/levels[level].length,index};
+ });
+}
+function drawRabbitHoles(){
+ const sprite=level===6?rabbitHoleSnowSprite:rabbitHoleSprite;
+ const holes=rabbitHoleLocations();
+ if(!holes.length||!sprite.complete||!sprite.naturalWidth)return;
+ const floorY=level===6?FROST_GROUND:GROUND;
+ holes.forEach((hole,i)=>{
   const size=i===0?104:112,w=size,h=size*sprite.naturalHeight/sprite.naturalWidth;
-  const x=Math.round(levels[level].length*fraction)-camera;
+  const x=Math.round(hole.x)-camera;
   if(x< -w||x>W+w)return;
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(sprite,x-w/2,floorY-h+5,w,h);ctx.restore();
  });
 }
 function enterRabbitHoleTunnel(){
  if(rabbitHoleTunnel)return false;
- const holes=level===6?[.25,.70]:([2,18,31].includes(level)?[.25,.70]:[]);
+ const holes=rabbitHoleLocations();
  if(!holes.length)return false;
  const playerCenter=player.x+player.w/2;
- if(!holes.some(fraction=>Math.abs(playerCenter-levels[level].length*fraction)<82))return false;
+ const hole=holes.find(h=>Math.abs(playerCenter-h.x)<82);
+ if(!hole)return false;
  rabbitHoleTunnel={
   returnPlayer:{x:player.x,y:player.y,vx:player.vx,vy:player.vy,onGround:player.onGround,face:player.face,h:player.h,ducking:player.ducking,anim:player.anim},
-  returnCamera:camera,returnCameraY:cameraY,
+  returnCamera:camera,returnCameraY:cameraY,holeIndex:hole.index,
   coins:Array.from({length:10},(_,i)=>({x:105+i*78,y:GROUND-36,taken:false,value:1})),
-  oneUp:{x:555,y:GROUND-42,taken:false},
+  oneUp:hole.index===0?{x:555,y:GROUND-42,taken:false}:null,
   fire:{x:760,y:GROUND-42,taken:false}
  };
- camera=0;cameraY=0;player.x=35;player.y=GROUND-player.h-60;player.vx=0;player.vy=0;player.onGround=true;player.face=1;player.ducking=false;player.h=44;
+ camera=0;cameraY=0;player.x=Math.max(0,Math.min(W-player.w,hole.fraction*W-player.w/2));player.y=GROUND-player.h-60;player.vx=0;player.vy=0;player.onGround=true;player.face=1;player.ducking=false;player.h=44;
  powerStompActive=false;powerStompImpactTimer=0;
  message.textContent='HIDDEN TUNNEL — COLLECT THE TREASURES AND WALK RIGHT TO RETURN.';
  return true;
@@ -2045,7 +2062,7 @@ function updateRabbitHoleTunnel(dt){
   }
  });
  const oneUp=rabbitHoleTunnel.oneUp;
- if(!oneUp.taken&&Math.hypot(cx-oneUp.x,cy-oneUp.y)<48){
+ if(oneUp&&!oneUp.taken&&Math.hypot(cx-oneUp.x,cy-oneUp.y)<48){
   oneUp.taken=true;gameLives++;updateLifeDisplay();playGameSound('powerup');message.textContent='1 UP COLLECTED — EXTRA LIFE ADDED!';
  }
  const fire=rabbitHoleTunnel.fire;
@@ -2065,7 +2082,7 @@ function drawRabbitHoleTunnel(){
  if(rabbitHoleTunnelSprite.complete&&rabbitHoleTunnelSprite.naturalWidth)ctx.drawImage(rabbitHoleTunnelSprite,0,0,W,H);
  else{ctx.fillStyle='#252039';ctx.fillRect(0,0,W,H);}
  rabbitHoleTunnel.coins.forEach(coin=>{if(!coin.taken)drawGem(coin);});
- if(!rabbitHoleTunnel.oneUp.taken)draw1UpPickup(rabbitHoleTunnel.oneUp);
+ if(rabbitHoleTunnel.oneUp&&!rabbitHoleTunnel.oneUp.taken)draw1UpPickup(rabbitHoleTunnel.oneUp);
  if(!rabbitHoleTunnel.fire.taken)drawFirepowerPickup({x:rabbitHoleTunnel.fire.x,y:rabbitHoleTunnel.fire.y,type:'firepower'});
  drawPlayer();ctx.restore();
 }
