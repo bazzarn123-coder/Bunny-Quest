@@ -165,6 +165,8 @@ let tinyWasps=[],world6Crows=[],world61CrowBridges=[],world6PlatformStates=[],wo
 const squirrelSprite=new Image();squirrelSprite.src='squirrel.png?v=20261224-world81-83-squirrels1';
 const rabbitHoleSprite=new Image();rabbitHoleSprite.src='rabbit%20hole.png?v=20261231-rabbit-holes1';
 const rabbitHoleSnowSprite=new Image();rabbitHoleSnowSprite.src='rabbit%20hole%20snow.png?v=20261231-rabbit-holes1';
+const rabbitHoleTunnelSprite=new Image();rabbitHoleTunnelSprite.src='tunnel.jpg?v=20261231-hidden-rabbit-tunnel1';
+let rabbitHoleTunnel=null;
 let world61TopPlatformReached=false,world64Splash=null,world64AudioContext=null,world64BirdsHit=0;
 const world64SeaSprite=new Image();world64SeaSprite.src='sea.jpg?v=20261218-world64-water1';let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
@@ -2007,6 +2009,66 @@ function drawPlatforms(){
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(sprite,x-w/2,floorY-h+5,w,h);ctx.restore();
  });
 }
+function enterRabbitHoleTunnel(){
+ if(rabbitHoleTunnel)return false;
+ const holes=level===6?[.25,.70]:([2,18,31].includes(level)?[.25,.70]:[]);
+ if(!holes.length)return false;
+ const playerCenter=player.x+player.w/2;
+ if(!holes.some(fraction=>Math.abs(playerCenter-levels[level].length*fraction)<82))return false;
+ rabbitHoleTunnel={
+  returnPlayer:{x:player.x,y:player.y,vx:player.vx,vy:player.vy,onGround:player.onGround,face:player.face,h:player.h,ducking:player.ducking,anim:player.anim},
+  returnCamera:camera,returnCameraY:cameraY,
+  coins:Array.from({length:10},(_,i)=>({x:105+i*78,y:GROUND-36,taken:false,value:1})),
+  oneUp:{x:555,y:GROUND-42,taken:false},
+  fire:{x:760,y:GROUND-42,taken:false}
+ };
+ camera=0;cameraY=0;player.x=35;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;player.ducking=false;player.h=44;
+ powerStompActive=false;powerStompImpactTimer=0;
+ message.textContent='HIDDEN TUNNEL — COLLECT THE TREASURES AND WALK RIGHT TO RETURN.';
+ return true;
+}
+function updateRabbitHoleTunnel(dt){
+ if(!running||dead)return;
+ elapsed+=dt;
+ const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
+ player.vx=dir*285;if(dir)player.face=dir;
+ player.x=Math.max(0,player.x+player.vx*dt);
+ player.y=GROUND-player.h;player.vy=0;player.onGround=true;player.anim+=Math.abs(player.vx)*dt*.035;
+ const cx=player.x+player.w/2,cy=player.y+player.h/2;
+ rabbitHoleTunnel.coins.forEach(coin=>{
+  if(coin.taken)return;
+  const dx=cx-coin.x,dy=cy-coin.y;
+  if(dx*dx+dy*dy<42*42){
+   coin.taken=true;score++;const restored=awardCoinHeart(coin);playGameSound('coin');
+   scoreEl.textContent=score+' / 10';
+   if(restored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';
+  }
+ });
+ const oneUp=rabbitHoleTunnel.oneUp;
+ if(!oneUp.taken&&Math.hypot(cx-oneUp.x,cy-oneUp.y)<48){
+  oneUp.taken=true;gameLives++;updateLifeDisplay();playGameSound('powerup');message.textContent='1 UP COLLECTED — EXTRA LIFE ADDED!';
+ }
+ const fire=rabbitHoleTunnel.fire;
+ if(!fire.taken&&Math.hypot(cx-fire.x,cy-fire.y)<48){
+  fire.taken=true;hasFirepower=true;playGameSound('powerup');message.textContent='FIREPOWER ACQUIRED!';
+ }
+ if(player.x>W+player.w){
+  const saved=rabbitHoleTunnel;rabbitHoleTunnel=null;
+  Object.assign(player,saved.returnPlayer);
+  camera=saved.returnCamera;cameraY=saved.returnCameraY;
+  player.vx=0;player.vy=0;player.onGround=true;invuln=Math.max(invuln,.5);
+  message.textContent='BACK THROUGH THE RABBIT HOLE.';
+ }
+}
+function drawRabbitHoleTunnel(){
+ ctx.save();
+ if(rabbitHoleTunnelSprite.complete&&rabbitHoleTunnelSprite.naturalWidth)ctx.drawImage(rabbitHoleTunnelSprite,0,0,W,H);
+ else{ctx.fillStyle='#252039';ctx.fillRect(0,0,W,H);}
+ rabbitHoleTunnel.coins.forEach(coin=>{if(!coin.taken)drawGem(coin);});
+ if(!rabbitHoleTunnel.oneUp.taken)draw1UpPickup(rabbitHoleTunnel.oneUp);
+ if(!rabbitHoleTunnel.fire.taken)drawFirepowerPickup({x:rabbitHoleTunnel.fire.x,y:rabbitHoleTunnel.fire.y,type:'firepower'});
+ drawPlayer();ctx.restore();
+}
 function drawScenery(){
  if(level>=28&&level<=31)return; // World 8 uses only its supplied background images.
  if(level<=19||(level>=20&&level<=27))return; // Worlds 6 and 7 do not use the surface-biome decorative scenery.
@@ -2756,11 +2818,12 @@ function draw1UpPickup(p){
   ctx.restore();
  }
 }
-function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld73BubbleVents();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawRabbitHoles();drawWorld61CrowBridges();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld8Squirrels();window.BazSpriteEditor?.draw(camera);if(level===0||level===28)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!bazInsideInvisibleBoundary())drawPlayer();if(powerStompImpactTimer>0){const stompProgress=1-powerStompImpactTimer/.32,stompRadius=24+stompProgress*112;ctx.save();ctx.globalAlpha=Math.max(0,powerStompImpactTimer/.32);ctx.strokeStyle='#ffe47a';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(player.x+player.w/2-camera,player.y+player.h-5,stompRadius,stompRadius*.28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}drawDebugHitboxes();if((level===0||level===28)&&!lisaScene.dialogueHidden&&lisaScene.dialogueText){const speakerX=lisaScene.x-camera;const speakerY=lisaScene.y-166;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});if(bonusLifePickup)draw1UpPickup(bonusLifePickup);if(!bazInsideInvisibleBoundary())drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){if(rabbitHoleTunnel){drawRabbitHoleTunnel();return;}const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld73BubbleVents();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawRabbitHoles();drawWorld61CrowBridges();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld8Squirrels();window.BazSpriteEditor?.draw(camera);if(level===0||level===28)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!bazInsideInvisibleBoundary())drawPlayer();if(powerStompImpactTimer>0){const stompProgress=1-powerStompImpactTimer/.32,stompRadius=24+stompProgress*112;ctx.save();ctx.globalAlpha=Math.max(0,powerStompImpactTimer/.32);ctx.strokeStyle='#ffe47a';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(player.x+player.w/2-camera,player.y+player.h-5,stompRadius,stompRadius*.28,0,0,Math.PI*2);ctx.stroke();ctx.restore();}drawDebugHitboxes();if((level===0||level===28)&&!lisaScene.dialogueHidden&&lisaScene.dialogueText){const speakerX=lisaScene.x-camera;const speakerY=lisaScene.y-166;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});if(bonusLifePickup)draw1UpPickup(bonusLifePickup);if(!bazInsideInvisibleBoundary())drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function bazInsideInvisibleBoundary(){if(level===16){const visualBounds={...player,x:player.x-14,y:player.y-48,w:66,h:92};return !!window.BazInvisibleBoundaryEditor?.hidesPlayer(visualBounds);}return !!window.BazInvisibleBoundaryEditor?.hidesPlayer(player);}
 function hurtByCrow(){hurt();}
 function hurt(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');player.ducking=false;player.h=44;const lostFirepower=hasFirepower,lostDoubleJump=!lostFirepower&&hasDoubleJump&&activeBunny!=='honey';if(lostFirepower||lostDoubleJump){if(lostFirepower){hasFirepower=false;bullets.length=0;}else{hasDoubleJump=false;doubleJumpAvailable=false;}if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}if(level===21){player.vy=-260;player.onGround=false;invuln=1.6;message.textContent=lostFirepower?'Firepower lost. No heart lost.':'Double jump lost. No heart lost.';return;}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':lostFirepower?'Firepower lost. No heart lost.':'Double jump lost. No heart lost.';return}if(loseHeart('Three hearts lost.'))return;if(level===21){player.vy=-260;player.onGround=false;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.';return;}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
+ if(rabbitHoleTunnel){updateRabbitHoleTunnel(dt);return;}
  syncBackgroundMusic();
  if(level===23&&world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72){world64Splash=null;startLevel(24);}return;}
  if(world4FinaleIntroOpen||world13IntroOpen||world33IntroOpen||world53IntroOpen||world23IntroOpen||world73IntroOpen||world82IntroOpen)return;
@@ -3392,7 +3455,7 @@ function update(dt){
  }else{
   gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=pickupPlayerCenterY-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:(g.value===20||g.redTen||g.sandyTen)?55:32;if((level>=24&&level<=27?world7PickupTouches(g.x,g.y,g.value===20||g.redTen||g.sandyTen?22:16):dx*dx+dy*dy<reach*reach)){g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);scoreEl.textContent=score+' / '+(gems.reduce((total,coin)=>total+(coin.value||1),0)+(level===26?10:0));if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=activeBunny==='honey';doubleJumpAvailable=activeBunny==='honey';message.textContent=activeBunny==='honey'?'BLUE COIN — DOUBLE JUMP READY!':'BLUE COIN COLLECTED.'}else if(g.sandyTen){message.textContent='BONUS COIN! +10 COINS'}else if(g.redTen){message.textContent=level===14?'BONUS CRYSTAL! +10 COINS':level===2?'SPECIAL LEAF! +10 COINS':'BONUS COIN! +10 COINS'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!'}});
  }
- if(activeBunny==='baz'&&powerStompActive&&player.onGround&&!wasGrounded){powerStompActive=false;powerStompImpactTimer=.32;playGameSound('stomp');let defeated=0;enemies.forEach(enemy=>{const type=String(enemy.type||'').toLowerCase();if(enemy.alive&&!type.includes('boss')&&Math.abs((enemy.x||0)-(player.x+player.w/2))<132&&Math.abs((enemy.y||GROUND)-GROUND)<115){enemy.alive=false;defeated++;}});message.textContent=defeated?'POWER STOMP! '+defeated+' ENEMY(IES) DEFEATED.':'POWER STOMP!';}
+ if(activeBunny==='baz'&&powerStompActive&&player.onGround&&!wasGrounded){if(enterRabbitHoleTunnel())return;powerStompActive=false;powerStompImpactTimer=.32;playGameSound('stomp');let defeated=0;enemies.forEach(enemy=>{const type=String(enemy.type||'').toLowerCase();if(enemy.alive&&!type.includes('boss')&&Math.abs((enemy.x||0)-(player.x+player.w/2))<132&&Math.abs((enemy.y||GROUND)-GROUND)<115){enemy.alive=false;defeated++;}});message.textContent=defeated?'POWER STOMP! '+defeated+' ENEMY(IES) DEFEATED.':'POWER STOMP!';}
  if(powerStompImpactTimer>0)powerStompImpactTimer=Math.max(0,powerStompImpactTimer-dt);
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===23&&player.y+player.h>=cameraY+400){
