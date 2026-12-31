@@ -1041,7 +1041,7 @@ function buildLevel(index){
   // and flying vultures retain their existing setup and behaviour.
   const extraScorpionFractions=info.stage===1?[.083,.417,.75]:
    info.stage===2?[.083,.25,.417,.583,.75,.917]:
-   info.stage===3?[.04,.083,.25,.38,.417,.583,.71,.75,.917]:[];
+   info.stage===3?[.083,.25,.38,.417,.583,.71,.75,.917]:[];
   extraScorpionFractions.forEach((fraction,n)=>{
    const x=Math.round(len*fraction),patrol=Math.min(85,Math.max(45,len/55));
    enemies.push({type:'w3Scorpion',x,y:GROUND,v:(n%2===0?1:-1)*(34+Math.random()*20),min:Math.max(120,x-patrol),max:Math.min(len-120,x+patrol),alive:true,animPhase:n*.65});
