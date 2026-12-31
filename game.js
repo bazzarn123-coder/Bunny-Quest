@@ -2664,13 +2664,15 @@ function drawWorld7Bubbles(){
  }
 }
 
+function world7PlayerHitbox(){const w=92,h=38,cx=player.x+player.w/2,cy=player.y+player.h+8;return{x:cx-w/2,y:cy-h/2,w,h};}
+function world7SharkHitbox(e){const size=e.size||54,aspect=world7SharkSprite.naturalHeight/world7SharkSprite.naturalWidth,drawH=size*7.4*aspect,w=size*5.7,h=drawH*.44,cx=e.x,cy=e.y+drawH*.105;return{x:cx-w/2,y:cy-h/2,w,h};}
 let debugHitboxesEnabled=false;
 function drawDebugHitboxes(){
   if((level<24||level>27)&&!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
   const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1);ctx.lineTo(x2-camera,y2);ctx.stroke();ctx.restore();};
   const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
-  if(level>=24&&level<=27)rect(player.x,player.y,player.w,player.h,'#39e6ff');
+  if(level>=24&&level<=27){const hb=world7PlayerHitbox();rect(hb.x,hb.y,hb.w,hb.h,'#39e6ff');}
   else rect(player.x,player.y-39,player.w,player.h,'#39e6ff');
   if(level===20)for(const c of world61CrowBridges)if(c.alive)rect(c.x-c.w/2,c.surfaceY-2,c.w,4,'#39e6ff');
   for(const e of enemies){
@@ -2700,7 +2702,7 @@ function drawDebugHitboxes(){
     continue;
    }
    if(e.type==='world7Fish'){
-    if(e.species==='shark'){const size=e.size||54,halfW=size*3.0,halfH=size*3.7*(world7SharkSprite.naturalHeight/world7SharkSprite.naturalWidth)*.82;rect(x-halfW,y-halfH,halfW*2,halfH*2);}else{const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);rect(x-half,top,half*2,bottom-top);}continue;
+    if(e.species==='shark'){const hb=world7SharkHitbox(e);rect(hb.x,hb.y,hb.w,hb.h);}else{const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);rect(x-half,top,half*2,bottom-top);}continue;
    }
    const halfW=e.type==='w3Scorpion'?32:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?29:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
    const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-92:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-56:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
@@ -3281,7 +3283,13 @@ function update(dt){
    e.hp=Math.max(0,e.hp-1);player.y=waspStompSurface-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;playGameSound('stomp');hit=false;
    if(e.hp<=0){e.alive=false;playGameSound('defeat');message.textContent='WASP QUEEN DEFEATED!';}
    else message.textContent='WASP QUEEN STOMPED! '+e.hp+'/'+e.maxHp+' LEFT';
-  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&(oldY-((e.type==='w4RockFloor'||e.type==='w4RockPlatform')?39:0))+player.h<(top-((e.type==='w4RockFloor'||e.type==='w4RockPlatform')?35:0))+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
+  }
+  if(e.type==='world7Fish'){
+   const p=world7PlayerHitbox();
+   if(e.species==='shark'){const b=world7SharkHitbox(e);hit=p.x<b.x+b.w&&p.x+p.w>b.x&&p.y<b.y+b.h&&p.y+p.h>b.y;}
+   else hit=p.x<e.x+halfW&&p.x+p.w>e.x-halfW&&p.y<bottom&&p.y+p.h>top;
+  }
+  if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&(oldY-((e.type==='w4RockFloor'||e.type==='w4RockPlatform')?39:0))+player.h<(top-((e.type==='w4RockFloor'||e.type==='w4RockPlatform')?35:0))+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
  // World 8 squirrels are hazards only: they cannot be shot or stomped, but contact hurts Baz.
  if(level===28||level===29||level===30){
