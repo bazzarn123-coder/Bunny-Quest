@@ -1890,7 +1890,7 @@ function drawPlatforms(){
  // World 5 uses visible timber walkways aligned to its platform collision surfaces.
  if(level>=16&&level<=19){
   platforms.forEach((ref,platformIndex)=>{
-   if(editorIsInvisible(ref)||editorHasSlope(ref))return;const [x,y,w,h]=ref;
+   if(platformIndex===0||editorIsInvisible(ref)||editorHasSlope(ref))return;const [x,y,w,h]=ref;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    const plankY=y-2,plankH=19;
