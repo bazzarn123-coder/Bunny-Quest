@@ -3721,7 +3721,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const scene=document.createElement('div');scene.className='map-grand-scene map-animated-overworld';
  const addMapEffect=(className,x,y)=>{const effect=document.createElement('span');effect.className=className;effect.style.left=(x/2048*100)+'%';effect.style.top=(y/448*100)+'%';scene.appendChild(effect);return effect;};
  // Light cloud drift, crystal glints, and a separate windmill rotor layered over the map artwork.
- [[565,42],[1465,43],[1740,48]].forEach(([x,y],i)=>{const cloud=addMapEffect('map-drifting-cloud map-cloud-'+i,x,y);});
+ [[565,67],[1465,68],[1740,73]].forEach(([x,y],i)=>{const cloud=addMapEffect('map-drifting-cloud map-cloud-'+i,x,y);});
  [[822,213],[846,228],[871,202],[901,220],[931,197],[958,229],[982,211]].forEach(([x,y],i)=>addMapEffect('map-crystal-twinkle map-crystal-'+i,x,y));
 
  const markerPoints=[[68,291],[132,263],[177,327],[242,291],[322,291],[386,263],[431,327],[495,291],[571,291],[635,263],[678,327],[742,291],[816,291],[880,327],[925,263],[989,291],[1062,291],[1126,263],[1172,327],[1235,291],[1309,291],[1374,263],[1419,327],[1483,291],[1557,291],[1621,263],[1666,327],[1730,291],[1805,291],[1868,263],[1914,327],[1977,291]]; // Level marker centres aligned to the 2048×448 world map 2 artwork.
