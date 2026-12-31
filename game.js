@@ -2039,7 +2039,7 @@ function enterRabbitHoleTunnel(){
   oneUp:hole.index===0?{x:555,y:GROUND-42,taken:false}:null,
   fire:{x:760,y:GROUND-42,taken:false}
  };
- camera=0;cameraY=0;player.x=Math.max(0,Math.min(W-player.w,hole.fraction*W-player.w/2));player.y=GROUND-player.h-19;player.vx=0;player.vy=0;player.onGround=true;player.face=1;player.ducking=false;player.h=44;
+ camera=0;cameraY=0;player.x=Math.max(0,Math.min(W-player.w,hole.fraction*W-player.w/2));player.y=GROUND-player.h-(level===18?29:19);player.vx=0;player.vy=0;player.onGround=true;player.face=1;player.ducking=false;player.h=44;
  powerStompActive=false;powerStompImpactTimer=0;
  message.textContent='HIDDEN TUNNEL — COLLECT THE TREASURES AND WALK RIGHT TO RETURN.';
  return true;
@@ -2050,7 +2050,7 @@ function updateRabbitHoleTunnel(dt){
  const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
  player.vx=dir*285;if(dir)player.face=dir;
  player.x=Math.max(0,player.x+player.vx*dt);
- player.y=GROUND-player.h-19;player.vy=0;player.onGround=true;player.anim+=Math.abs(player.vx)*dt*.035;
+ player.y=GROUND-player.h-(level===18?29:19);player.vy=0;player.onGround=true;player.anim+=Math.abs(player.vx)*dt*.035;
  const cx=player.x+player.w/2,cy=player.y+player.h/2;
  rabbitHoleTunnel.coins.forEach(coin=>{
   if(coin.taken)return;
