@@ -1998,7 +1998,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function rabbitHoleLocations(){
- const fractions=level===6?[.25,.70]:([2,18,30,31].includes(level)?[.25,.70]:[]);
+ const fractions=level===6?[.25,.70]:([2,18,30].includes(level)?[.25,.70]:[]);
  const floorY=level===6?FROST_GROUND:GROUND;
  return fractions.map((fraction,index)=>{
   const halfWidth=index===0?52:56,preferred=levels[level].length*fraction;
