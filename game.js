@@ -90,7 +90,7 @@ function playWorld8Ending(){
   started=true;
   timer=window.setTimeout(finish,WORLD8_ENDING_GIF_DURATION);
   window.setTimeout(()=>{if(!finished)fade.style.opacity='0.82';},80);
-  textTimers.push(window.setTimeout(()=>changeText('Baz and Lisa lived happily ever after.'),1750));
+  textTimers.push(window.setTimeout(()=>changeText('Baz and Honey lived happily ever after.'),1750));
   textTimers.push(window.setTimeout(()=>changeText('And no big rodents ever entered their town again.'),3550));
   textTimers.push(window.setTimeout(()=>{if(!finished)backToMapButton.style.opacity='1',backToMapButton.style.pointerEvents='auto';},4050));
  };
