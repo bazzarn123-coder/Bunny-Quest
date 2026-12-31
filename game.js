@@ -907,7 +907,7 @@ function buildLevel(index){
      const baseY=-12100+dropCrowRandom()*12350;
      const x=70+dropCrowRandom()*(VIEW_W-140);
      const direction=n%2===0?1:-1;
-     return {x,y:baseY,baseY,vx:direction*(55+dropCrowRandom()*65),phase:dropCrowRandom()*Math.PI*2,alive:true,hazard:true,size:76+dropCrowRandom()*24,balloonHazard:false};
+     return {x,y:baseY,baseY,vx:direction*(55+dropCrowRandom()*65),phase:dropCrowRandom()*Math.PI*2,alive:true,hazard:true,size:(76+dropCrowRandom()*24)*1.3,balloonHazard:false};
     });
    }
   }
@@ -2783,7 +2783,7 @@ function update(dt){
  if(activeBunny==='baz'&&!player.onGround&&keys.ArrowDown&&player.vy>70&&!powerStompActive){powerStompActive=true;player.vy=Math.max(player.vy,1050);message.textContent='POWER STOMP!';}
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
  else if(ratFloorDropBoss){player.vy=0;player.onGround=player.y+player.h>=GROUND-1;}
- else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;if(level>=24&&level<=27&&player.y<0){player.y=0;player.vy=0;}player.onGround=false;}
+ else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else if(level===23){player.vy=Math.min(475,player.vy+775*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;if(level>=24&&level<=27&&player.y<0){player.y=0;player.vy=0;}player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
   if(!ratFloorDropBoss)for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const ref=platforms[platformIndex],[x,y,w]=ref,state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const footX=Math.max(x,Math.min(x+w,player.x+player.w/2)),hitboxY=editorPlatformMeta.has(ref)?editorSurfaceY(ref,footX)+(level>=16&&level<=19?40:0):y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&((oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY)||(wasGrounded&&editorHasSlope(ref)&&Math.abs(oldY+player.h-hitboxY)<=40))){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;if(level===20&&platformIndex===platforms.length-1&&!world61TopPlatformReached){world61TopPlatformReached=true;message.textContent='TOP PLATFORM REACHED — EXIT UNLOCKED!';}}}
   if(level===20&&player.vy>=0){
