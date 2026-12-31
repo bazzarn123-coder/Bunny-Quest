@@ -1865,6 +1865,10 @@ function drawPlatforms(){
    const [x,y,w,h]=ref;
    if(y!==150||w!==240||h!==18)return;
    const sx=x-camera;if(sx+w< -20||sx>W+20)return;
+   if(level===13&&world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
+    ctx.drawImage(world4PlatformSprite,sx,y-58,w,48);
+    return;
+   }
    rounded(sx,y,w,h,theme===7?1:4,base);
    if(theme===1||theme===2){
     rect(sx+2,y+10,w-4,h-10,'#a97843');
