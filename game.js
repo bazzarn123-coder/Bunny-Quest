@@ -3743,7 +3743,8 @@ function startLevel(index){bonusLifeAwardedThisRun=false;powerStompActive=false;
  // Their 150px surface is beyond a single jump, but reachable with Honey's double jump.
  if([1,5,9,13,17,29].includes(index)){
   const shelfWidth=240,shelfY=150;
-  for(const fraction of [.32,.68]){
+  const shelfFractions=index===13?[.62,.68]:[.32,.68];
+  for(const fraction of shelfFractions){
    const shelfX=Math.max(80,Math.min(levels[index].length-shelfWidth-80,Math.round(levels[index].length*fraction-shelfWidth/2)));
    platforms.push([shelfX,shelfY,shelfWidth,18]);
    for(const offset of [34,80,160,206])gems.push({x:shelfX+offset,y:shelfY-34,taken:false,value:1});
