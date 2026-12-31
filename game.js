@@ -903,11 +903,10 @@ function buildLevel(index){
     }
     let dropCrowSeed=0x64c0ffee;
     const dropCrowRandom=()=>{dropCrowSeed=(Math.imul(dropCrowSeed,1664525)+1013904223)>>>0;return dropCrowSeed/4294967296;};
-    world6Crows=Array.from({length:50},(_,n)=>{
+    world6Crows=Array.from({length:100},(_,n)=>{
      const baseY=-12100+dropCrowRandom()*12350;
      const x=70+dropCrowRandom()*(VIEW_W-140);
-     const direction=n%2===0?1:-1;
-     return {x,y:baseY,baseY,vx:direction*(55+dropCrowRandom()*65),phase:dropCrowRandom()*Math.PI*2,alive:true,hazard:true,size:(76+dropCrowRandom()*24)*1.3,balloonHazard:false};
+     return {x,y:baseY,baseY,vx:0,phase:dropCrowRandom()*Math.PI*2,alive:true,hazard:true,size:(76+dropCrowRandom()*24)*1.3,balloonHazard:false};
     });
    }
   }
@@ -2531,7 +2530,7 @@ function drawWorld61CrowBridges(){
  world6Crows.forEach(c=>{
   if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
   if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;
-  const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
+  const x=c.x-camera,y=level===23?c.baseY:c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
   if((level!==21&&level!==23&&c.x>=goal.x-450)||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
   if(!drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,direction)){
@@ -2728,7 +2727,7 @@ function update(dt){
  if(level===23&&world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72){world64Splash=null;startLevel(24);}return;}
  if(world4FinaleIntroOpen||world13IntroOpen||world33IntroOpen||world53IntroOpen||world23IntroOpen||world73IntroOpen||world82IntroOpen)return;
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w){if(level<31){won=false;showMap(Math.floor((level+1)/4),true);}else startLevel(0);}return}if(!running||dead)return;const lisaConversationActive=(level===0||level===28)&&lisaScene.count>0&&lisaScene.mode!=='gone';if(!lisaConversationActive){levelTimeRemaining=Math.max(0,levelTimeRemaining-dt);updateLevelTimerDisplay();if(levelTimeRemaining<=0){loseLife('TIME UP!');return;}}elapsed+=dt;updateWorld7DecorFish(dt);if(level===26){for(const vent of world73BubbleVents){if(vent.taken)continue;vent.bubbleY-=82*dt;if(vent.bubbleY< -32)vent.bubbleY=H-31;const dx=player.x+player.w/2-vent.x,dy=player.y+player.h/2-vent.bubbleY;if(dx*dx+dy*dy<47*47){vent.taken=true;score++;const heartRestored=awardCoinHeart({value:1});playGameSound('coin');const collected=world73BubbleVents.filter(v=>v.taken).length;scoreEl.textContent=score+' / '+(gems.reduce((total,coin)=>total+(coin.value||1),0)+10);message.textContent='BUBBLE COLLECTED! '+collected+'/10';if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';}}}updateLisaInteraction(dt);updateWorld8Squirrels(dt);if(level===30&&bazInsideInvisibleBoundary()){running=false;won=false;saveCompletedLevel(level);message.textContent='WORLD 8.3 COMPLETE — RETURNING TO THE WORLD MAP.';showMap(7,true);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
- if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
+ if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;if(level!==23){c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;}});}
  if(level===20){world61CrowBridges.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.x<c.minX||c.x>c.maxX){c.x=Math.max(c.minX,Math.min(c.maxX,c.x));c.vx*=-1;}c.y=c.surfaceY+22;});}
   if(level===22&&world6TripBalloon){
    const b=world6TripBalloon,upHeld=!!(keys.KeyF||keys.KeyX||fireButtonHeld),steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
@@ -2820,7 +2819,7 @@ function update(dt){
    if(overlapX&&overlapY){hurtByCrow();break;}
   }
  }
- if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive||!c.hazard)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=crowY+8&&newBottom>=top-8;if(stomp){c.alive=false;if(level===23)registerWorld64BirdHit();player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent=level===23?'BIRD HIT · '+world64BirdsHit+'/10':'CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurtByCrow();break;}}}
+ if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive||!c.hazard)continue;const crowY=level===23?c.baseY:c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=crowY+8&&newBottom>=top-8;if(stomp){c.alive=false;if(level===23)registerWorld64BirdHit();player.y=top-player.h;player.vy=level===23?-600:-500;player.onGround=false;message.textContent=level===23?'BIRD HIT · '+world64BirdsHit+'/10':'CROW STOMPED!';break;}if(level!==23){const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurtByCrow();break;}}}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the
  // camera reaches the end of its scroll. The fight cannot retreat into the level.
