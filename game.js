@@ -3132,8 +3132,20 @@ function update(dt){
    const bottom=e.type==='world8Raven'?e.y+38:e.type==='world8RatBoss'?(GROUND+(e.editorHitboxOffsetY||0))+80:e.type==='world7CrabBoss'?e.y+8:e.type==='world7Fish'?e.y+(e.species==='shark'?(e.size||54)*3.7*(world7SharkSprite.naturalHeight/world7SharkSprite.naturalWidth)*.82:e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3):e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y+2:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='world7CrabBoss'){
-   const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
-   hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
+   const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const stompSurface=e.y-126+(attackFrame?.offsetY||0);
+   const overlapsBack=player.x+player.w>e.x-105&&player.x<e.x+105;
+   const landedOnBack=e.fightStarted&&e.alive&&e.bossPhase!=='claws-up'&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+9&&newBottom>=stompSurface;
+   if(landedOnBack){
+    player.y=stompSurface-player.h;player.vy=-590;player.onGround=false;doubleJumpAvailable=false;
+    e.stompHits=(e.stompHits||0)+1;e.hp=Math.max(0,e.maxHp-e.stompHits);
+    playGameSound('stomp');hit=false;
+    if(e.hp<=0){e.defeated=true;e.alive=false;playGameSound('defeat');message.textContent='CRAB BOSS DEFEATED!';}
+    else message.textContent='CRAB STOMPED! '+e.hp+'/5 LEFT';
+   }else{
+    const reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
+    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
+   }
   }else if(e.type==='world84PatrolRat'){
    // Rats can be defeated by landing on top; side contact remains harmful.
    const ratTop=(GROUND+(e.editorHitboxOffsetY||0))-83,oldBottom=oldY+player.h,newBottom=player.y+player.h;
