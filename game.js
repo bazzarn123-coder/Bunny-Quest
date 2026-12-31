@@ -2668,7 +2668,7 @@ function world7PlayerHitbox(){const w=92,h=38,cx=player.x+player.w/2,cy=player.y
 function world7SharkHitbox(e){const size=e.size||54,aspect=world7SharkSprite.naturalHeight/world7SharkSprite.naturalWidth,drawH=size*7.4*aspect,w=size*5.7,h=drawH*.44,cx=e.x,cy=e.y+drawH*.105;return{x:cx-w/2,y:cy-h/2,w,h};}
 let debugHitboxesEnabled=false;
 function drawDebugHitboxes(){
-  if((level<24||level>27)&&!debugHitboxesEnabled)return;
+  if(!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
   const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1);ctx.lineTo(x2-camera,y2);ctx.stroke();ctx.restore();};
   const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
