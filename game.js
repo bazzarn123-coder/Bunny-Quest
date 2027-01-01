@@ -166,7 +166,7 @@ const squirrelSprite=new Image();squirrelSprite.src='squirrel.png?v=20261224-wor
 const rabbitHoleSprite=new Image();rabbitHoleSprite.src='rabbit%20hole.png?v=20261231-rabbit-holes1';
 const rabbitHoleSnowSprite=new Image();rabbitHoleSnowSprite.src='rabbit%20hole%20snow.png?v=20261231-rabbit-holes1';
 const rabbitHoleTunnelSprite=new Image();rabbitHoleTunnelSprite.src='tunnel.jpg?v=20261231-hidden-rabbit-tunnel1';
-let rabbitHoleTunnel=null;
+let rabbitHoleTunnel=null,rabbitHoleCollectedCoins={};
 let world61TopPlatformReached=false,world64Splash=null,world64AudioContext=null,world64BirdsHit=0;
 const world64SeaSprite=new Image();world64SeaSprite.src='sea.jpg?v=20261218-world64-water1';let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
@@ -2036,10 +2036,13 @@ function enterRabbitHoleTunnel(){
  const playerCenter=player.x+player.w/2;
  const hole=holes.find(h=>Math.abs(playerCenter-h.x)<82);
  if(!hole)return false;
+ const collectionKey=level+':'+hole.index;
+ const collectedCoins=rabbitHoleCollectedCoins[collectionKey]||[];
  rabbitHoleTunnel={
+  collectionKey,
   returnPlayer:{x:player.x,y:player.y,vx:player.vx,vy:player.vy,onGround:player.onGround,face:player.face,h:player.h,ducking:player.ducking,anim:player.anim},
   returnCamera:camera,returnCameraY:cameraY,holeIndex:hole.index,
-  coins:Array.from({length:10},(_,i)=>({x:105+i*78,y:GROUND-51,taken:false,value:1})),
+  coins:Array.from({length:10},(_,i)=>({x:105+i*78,y:GROUND-51,taken:collectedCoins.includes(i),value:1,index:i})),
   oneUp:hole.index===0?{x:555,y:GROUND-42,taken:false}:null,
   fire:{x:760,y:GROUND-42,taken:false}
  };
@@ -2060,7 +2063,10 @@ function updateRabbitHoleTunnel(dt){
   if(coin.taken)return;
   const dx=cx-coin.x,dy=cy-coin.y;
   if(dx*dx+dy*dy<42*42){
-   coin.taken=true;score++;const restored=awardCoinHeart(coin);playGameSound('coin');
+   coin.taken=true;
+   const collected=rabbitHoleCollectedCoins[rabbitHoleTunnel.collectionKey]||(rabbitHoleCollectedCoins[rabbitHoleTunnel.collectionKey]=[]);
+   if(!collected.includes(coin.index))collected.push(coin.index);
+   score++;const restored=awardCoinHeart(coin);playGameSound('coin');
    scoreEl.textContent=score+' / 10';
    if(restored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';
   }
@@ -3859,7 +3865,7 @@ document.querySelector('#world53-intro-start').addEventListener('click',()=>{wor
  document.querySelector('#world73-intro-start').addEventListener('click',()=>{world73IntroOpen=false;document.querySelector('#world73-intro').classList.add('hidden');running=true;message.textContent='CATCH ALL 10 RISING BUBBLES TO OPEN THE EXIT.';});
 document.querySelector('#world82-intro-start').addEventListener('click',()=>{world82IntroOpen=false;document.querySelector('#world82-intro').classList.add('hidden');running=true;message.textContent='COLLECT ALL 10 BONUS COINS TO OPEN THE EXIT.';});
 function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCurrentLevel=false){
- rabbitHoleTunnel=null;
+ rabbitHoleTunnel=null;rabbitHoleCollectedCoins={};
  if(greenCoinCounterEl)greenCoinCounterEl.classList.add('hidden');
  if(redCoinCounterEl)redCoinCounterEl.classList.add('hidden');
  if(world82CoinCounterEl)world82CoinCounterEl.classList.add('hidden');
